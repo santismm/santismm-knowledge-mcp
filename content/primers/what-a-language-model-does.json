@@ -1,0 +1,130 @@
+{
+  "slug": "what-a-language-model-does",
+  "created": "2026-11-24",
+  "updated": "2026-11-24",
+  "version": "1.0",
+  "level": "intro",
+  "readingMinutes": 2,
+  "prerequisites": ["what-is-generative-ai"],
+  "next": [
+    { "kind": "knowledge", "slug": "foundation-models" },
+    { "kind": "knowledge", "slug": "reasoning-models" },
+    { "kind": "primer", "slug": "tokens-and-context" }
+  ],
+  "references": [
+    { "title": "Language Models are Few-Shot Learners (Brown et al., 2020)", "url": "https://arxiv.org/abs/2005.14165" },
+    { "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Wei et al., 2022)", "url": "https://arxiv.org/abs/2201.11903" }
+  ],
+  "evidence": {
+    "evidenceLevel": "theoretical",
+    "confidenceLevel": "high",
+    "sourceType": ["paper"]
+  },
+  "locales": {
+    "en": {
+      "title": "What does a language model do?",
+      "answer": "A language model reads the text it is given and predicts, one small piece at a time, the most likely continuation.",
+      "explanation": [
+        "A language model is the engine inside a chat assistant. It does one thing: given some text, it estimates which small piece of text, called a token, is most likely to come next. It adds that token, looks at the longer text, and repeats. A paragraph is hundreds of these small predictions in a row.",
+        "Everything else people notice comes from doing that one thing very well on a vast amount of text. Because the training text contains explanations, arguments and code, the model can continue a question with something that looks like an explanation, an argument or code. Newer reasoning models spend extra steps working through a problem before they answer, but underneath they still predict text.",
+        "A model only knows what was in its training text and what you put in front of it. It does not browse the web or remember your last conversation unless the product around it adds those abilities. Knowing where the model ends and the product begins is the first step to understanding agents."
+      ],
+      "example": "Type \"The capital of France is\" and the most likely next piece is \"Paris\". Type \"My favourite city is\" and there is no single likely answer, so the model picks one of many plausible ones. That difference is the difference between a fact the text agrees on and a guess.",
+      "misconception": {
+        "belief": "A language model understands the question the way a person does and then decides what to say.",
+        "reality": "It predicts likely text. That often produces answers that look like understanding, and sometimes produces fluent nonsense: the model has no separate step where it checks the answer against the world."
+      },
+      "tryIt": "Start one sentence that has an obvious ending and one that has many possible endings, and ask an assistant to complete each three times. Notice which completions stay the same and which change."
+    },
+    "es": {
+      "title": "¿Qué hace un modelo de lenguaje?",
+      "answer": "Un modelo de lenguaje lee el texto que recibe y predice, pieza a pieza, la continuación más probable.",
+      "explanation": [
+        "Un modelo de lenguaje es el motor que hay dentro de un asistente de chat. Hace una sola cosa: dado un texto, estima qué pequeña pieza de texto, llamada token, es la más probable a continuación. Añade ese token, mira el texto ya más largo y repite. Un párrafo son cientos de estas pequeñas predicciones seguidas.",
+        "Todo lo demás que la gente percibe sale de hacer esa única cosa muy bien sobre una cantidad inmensa de texto. Como el texto de entrenamiento contiene explicaciones, argumentos y código, el modelo puede continuar una pregunta con algo que parece una explicación, un argumento o código. Los modelos de razonamiento más recientes dedican pasos adicionales a trabajar el problema antes de responder, pero por debajo siguen prediciendo texto.",
+        "Un modelo solo sabe lo que había en su texto de entrenamiento y lo que tú le pones delante. No navega por internet ni recuerda tu última conversación salvo que el producto que lo rodea le añada esas capacidades. Saber dónde termina el modelo y dónde empieza el producto es el primer paso para entender a los agentes."
+      ],
+      "example": "Escribe «La capital de Francia es» y la pieza más probable a continuación es «París». Escribe «Mi ciudad favorita es» y no hay una única respuesta probable, así que el modelo elige una entre muchas verosímiles. Esa diferencia es la que hay entre un dato en el que los textos coinciden y una conjetura.",
+      "misconception": {
+        "belief": "Un modelo de lenguaje entiende la pregunta como una persona y luego decide qué decir.",
+        "reality": "Predice texto probable. Eso produce a menudo respuestas que parecen comprensión y, a veces, disparates bien redactados: el modelo no tiene un paso aparte en el que contraste la respuesta con el mundo."
+      },
+      "tryIt": "Empieza una frase con un final evidente y otra con muchos finales posibles, y pide a un asistente que complete cada una tres veces. Fíjate en qué finales se repiten y cuáles cambian."
+    },
+    "pt": {
+      "title": "O que faz um modelo de linguagem?",
+      "answer": "Um modelo de linguagem lê o texto que recebe e prevê, pedaço por pedaço, a continuação mais provável.",
+      "explanation": [
+        "Um modelo de linguagem é o motor que fica dentro de um assistente de chat. Ele faz uma coisa só: dado um texto, estima qual pequeno pedaço de texto, chamado token, é o mais provável de vir a seguir. Ele acrescenta esse token, olha o texto agora mais longo e repete. Um parágrafo são centenas dessas pequenas previsões em sequência.",
+        "Todo o resto que as pessoas percebem vem de fazer essa única coisa muito bem sobre uma quantidade imensa de texto. Como o texto de treinamento contém explicações, argumentos e código, o modelo consegue continuar uma pergunta com algo que parece uma explicação, um argumento ou código. Os modelos de raciocínio mais recentes gastam etapas extras trabalhando o problema antes de responder, mas, por baixo, continuam prevendo texto.",
+        "Um modelo só sabe o que estava no texto de treinamento e o que você coloca na frente dele. Ele não navega na internet nem lembra da sua última conversa, a não ser que o produto em volta acrescente essas capacidades. Saber onde termina o modelo e onde começa o produto é o primeiro passo para entender os agentes."
+      ],
+      "example": "Digite \"A capital da França é\" e o pedaço mais provável a seguir é \"Paris\". Digite \"Minha cidade favorita é\" e não existe uma única resposta provável, então o modelo escolhe uma entre muitas plausíveis. Essa diferença é a que existe entre um dado em que os textos concordam e um palpite.",
+      "misconception": {
+        "belief": "Um modelo de linguagem entende a pergunta como uma pessoa e depois decide o que dizer.",
+        "reality": "Ele prevê texto provável. Isso muitas vezes gera respostas que parecem compreensão e, às vezes, absurdos bem escritos: o modelo não tem uma etapa separada em que confere a resposta com o mundo."
+      },
+      "tryIt": "Comece uma frase com um final óbvio e outra com muitos finais possíveis, e peça a um assistente que complete cada uma três vezes. Repare quais finais se repetem e quais mudam."
+    },
+    "fr": {
+      "title": "Que fait un modèle de langage ?",
+      "answer": "Un modèle de langage lit le texte qu'on lui donne et prédit, petit morceau par petit morceau, la suite la plus probable.",
+      "explanation": [
+        "Un modèle de langage est le moteur qui se trouve à l'intérieur d'un assistant conversationnel. Il fait une seule chose : à partir d'un texte, il estime quel petit morceau de texte, appelé token, a le plus de chances de venir ensuite. Il ajoute ce token, regarde le texte désormais plus long, et recommence. Un paragraphe, ce sont des centaines de ces petites prédictions à la suite.",
+        "Tout ce que l'on remarque d'autre vient du fait de très bien faire cette seule chose sur une quantité immense de texte. Comme les textes d'entraînement contiennent des explications, des arguments et du code, le modèle peut prolonger une question par quelque chose qui ressemble à une explication, à un argument ou à du code. Les modèles de raisonnement récents consacrent des étapes supplémentaires à travailler le problème avant de répondre, mais en dessous, ils prédisent toujours du texte.",
+        "Un modèle ne sait que ce qui figurait dans ses textes d'entraînement et ce que vous placez devant lui. Il ne navigue pas sur le web et ne se souvient pas de votre dernière conversation, sauf si le produit qui l'entoure lui ajoute ces capacités. Savoir où s'arrête le modèle et où commence le produit est le premier pas pour comprendre les agents."
+      ],
+      "example": "Tapez « La capitale de la France est » et le morceau le plus probable ensuite est « Paris ». Tapez « Ma ville préférée est » et il n'y a pas de réponse unique probable : le modèle en choisit une parmi beaucoup de plausibles. Cette différence est celle qui sépare un fait sur lequel les textes s'accordent d'une supposition.",
+      "misconception": {
+        "belief": "Un modèle de langage comprend la question comme une personne, puis décide quoi dire.",
+        "reality": "Il prédit du texte probable. Cela produit souvent des réponses qui ont l'air de la compréhension, et parfois des absurdités bien tournées : le modèle n'a pas d'étape séparée où il confronte la réponse au monde réel."
+      },
+      "tryIt": "Commencez une phrase dont la fin est évidente et une autre qui peut finir de mille façons, et demandez à un assistant de compléter chacune trois fois. Observez quelles fins restent identiques et lesquelles changent."
+    },
+    "de": {
+      "title": "Was macht ein Sprachmodell?",
+      "answer": "Ein Sprachmodell liest den Text, den es bekommt, und sagt Stück für Stück die wahrscheinlichste Fortsetzung voraus.",
+      "explanation": [
+        "Ein Sprachmodell ist der Motor in einem Chat-Assistenten. Es macht genau eine Sache: Zu einem gegebenen Text schätzt es, welches kleine Textstück, Token genannt, am wahrscheinlichsten als Nächstes kommt. Es hängt dieses Token an, betrachtet den nun längeren Text und wiederholt das. Ein Absatz besteht aus Hunderten solcher kleinen Vorhersagen hintereinander.",
+        "Alles andere, was Menschen bemerken, entsteht daraus, dass es diese eine Sache auf einer riesigen Textmenge sehr gut macht. Weil die Trainingstexte Erklärungen, Argumente und Code enthalten, kann das Modell eine Frage mit etwas fortsetzen, das wie eine Erklärung, ein Argument oder Code aussieht. Neuere Reasoning-Modelle verwenden zusätzliche Schritte, um ein Problem durchzuarbeiten, bevor sie antworten, aber im Kern sagen sie weiterhin Text voraus.",
+        "Ein Modell weiß nur, was in seinen Trainingstexten stand und was Sie ihm vorlegen. Es surft nicht im Internet und erinnert sich nicht an Ihre letzte Unterhaltung, es sei denn, das Produkt drumherum fügt diese Fähigkeiten hinzu. Zu wissen, wo das Modell aufhört und das Produkt beginnt, ist der erste Schritt, um Agenten zu verstehen."
+      ],
+      "example": "Tippen Sie „Die Hauptstadt von Frankreich ist“, und das wahrscheinlichste nächste Stück ist „Paris“. Tippen Sie „Meine Lieblingsstadt ist“, und es gibt keine einzelne wahrscheinliche Antwort, also wählt das Modell eine von vielen plausiblen. Dieser Unterschied ist der Unterschied zwischen einer Tatsache, in der sich die Texte einig sind, und einer Vermutung.",
+      "misconception": {
+        "belief": "Ein Sprachmodell versteht die Frage wie ein Mensch und entscheidet dann, was es sagt.",
+        "reality": "Es sagt wahrscheinlichen Text voraus. Das ergibt oft Antworten, die wie Verständnis aussehen, und manchmal flüssig formulierten Unsinn: Das Modell hat keinen eigenen Schritt, in dem es die Antwort mit der Wirklichkeit abgleicht."
+      },
+      "tryIt": "Beginnen Sie einen Satz mit einem offensichtlichen Ende und einen mit vielen möglichen Enden, und lassen Sie einen Assistenten jeden dreimal vervollständigen. Achten Sie darauf, welche Fortsetzungen gleich bleiben und welche sich ändern."
+    },
+    "ja": {
+      "title": "言語モデルは何をしているのか?",
+      "answer": "言語モデルは与えられた文章を読み、最も起こりやすい続きを小さな単位ごとに一つずつ予測します。",
+      "explanation": [
+        "言語モデルは、チャットアシスタントの中にあるエンジンです。やっていることは一つだけです。ある文章が与えられると、次に来る可能性が最も高い小さな文字のかたまり(トークンと呼ばれます)を推定します。そのトークンを付け加え、少し長くなった文章を見て、また同じことを繰り返します。一つの段落は、こうした小さな予測が何百回も続いたものです。",
+        "人々が目にするそれ以外のことはすべて、この一つのことを膨大な量の文章で非常にうまくこなすことから生まれています。学習に使われた文章には説明や議論、プログラムのコードが含まれているので、モデルは質問に続けて、説明や議論やコードのように見えるものを書けます。最近の推論モデルは答える前に追加のステップを使って問題を考えますが、根本ではやはり文章を予測しています。",
+        "モデルが知っているのは、学習した文章に含まれていたことと、あなたが目の前に置いたことだけです。周りの製品がその機能を加えない限り、ウェブを見に行くことも、前回の会話を覚えていることもありません。どこまでがモデルで、どこからが製品なのかを知ることが、エージェントを理解する第一歩です。"
+      ],
+      "example": "「フランスの首都は」と入力すると、次に来る可能性が最も高いのは「パリ」です。「私の好きな街は」と入力すると、ありそうな答えは一つに決まらないので、モデルはもっともらしい多くの候補から一つを選びます。この違いは、多くの文章が一致している事実と、当て推量との違いです。",
+      "misconception": {
+        "belief": "言語モデルは人間のように質問を理解し、それから何を言うかを決めている。",
+        "reality": "起こりやすい文章を予測しているだけです。そのため理解しているように見える答えがよく出てきますが、流暢なでたらめが出ることもあります。モデルには、答えを現実と照らし合わせる独立したステップがありません。"
+      },
+      "tryIt": "結末がはっきりしている文と、いろいろな結末がありうる文を書き始め、アシスタントにそれぞれ3回ずつ続きを書いてもらいましょう。どの続きが毎回同じで、どれが変わるかに注目してください。"
+    },
+    "zh": {
+      "title": "语言模型在做什么?",
+      "answer": "语言模型读取给它的文本,然后一小段一小段地预测最有可能的后续内容。",
+      "explanation": [
+        "语言模型是聊天助手内部的引擎。它只做一件事:给定一段文本,估计接下来最可能出现哪个小文本片段,这个片段叫作 token(词元)。它把这个片段加上去,再看变长了的文本,然后重复这个过程。一个段落就是几百次这样的小预测连在一起。",
+        "人们注意到的其他一切,都来自在海量文本上把这一件事做得非常好。由于训练文本中包含解释、论证和代码,模型可以在一个问题后面接上看起来像解释、论证或代码的内容。较新的推理模型会在回答之前多花一些步骤来推演问题,但从根本上说,它们仍然在预测文本。",
+        "模型只知道训练文本里有的东西,以及你放在它面前的东西。除非外面的产品为它加上这些能力,否则它不会上网浏览,也不会记得你上一次的对话。弄清楚模型在哪里结束、产品从哪里开始,是理解智能体的第一步。"
+      ],
+      "example": "输入“法国的首都是”,接下来最可能的片段是“巴黎”。输入“我最喜欢的城市是”,就没有唯一可能的答案,模型会从许多看似合理的选项中挑一个。这个区别,就是各种文本一致认可的事实与一个猜测之间的区别。",
+      "misconception": {
+        "belief": "语言模型像人一样理解问题,然后决定要说什么。",
+        "reality": "它是在预测可能的文本。这常常产生看起来像是理解的回答,有时也会产生通顺的胡话:模型没有一个单独的步骤去把答案和现实世界核对。"
+      },
+      "tryIt": "写一个结尾显而易见的句子开头,再写一个可能有很多种结尾的句子开头,让助手把每句各续写三次。留意哪些续写保持不变,哪些会变化。"
+    }
+  }
+}

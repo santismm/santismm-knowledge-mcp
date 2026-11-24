@@ -1,0 +1,131 @@
+{
+  "slug": "prompts-and-mistakes",
+  "created": "2026-11-24",
+  "updated": "2026-11-24",
+  "version": "1.0",
+  "level": "intro",
+  "readingMinutes": 2,
+  "prerequisites": ["what-a-language-model-does"],
+  "next": [
+    { "kind": "knowledge", "slug": "prompt-engineering" },
+    { "kind": "knowledge", "slug": "agentic-evaluation" },
+    { "kind": "lab", "slug": "benchmark-detective" },
+    { "kind": "primer", "slug": "model-vs-agent" }
+  ],
+  "references": [
+    { "title": "Prompt engineering overview (Anthropic documentation)", "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" },
+    { "title": "Survey of Hallucination in Natural Language Generation (Ji et al., 2023)", "url": "https://arxiv.org/abs/2202.03629" }
+  ],
+  "evidence": {
+    "evidenceLevel": "theoretical",
+    "confidenceLevel": "high",
+    "sourceType": ["paper", "industry_observation"]
+  },
+  "locales": {
+    "en": {
+      "title": "Prompts, and why the answer can be wrong",
+      "answer": "A prompt is the instruction you give a model: a clear, specific prompt gets a better answer, but no prompt stops a model from sometimes stating something false with confidence.",
+      "explanation": [
+        "A prompt is everything you write to the model: the question, the background, the format you want, examples of a good answer. Because the model continues whatever it is given, the prompt shapes the answer more than most people expect. \"Summarise this\" and \"Summarise this for a customer in three bullet points, without technical terms\" produce very different results from the same text.",
+        "Some mistakes are not caused by the prompt. A model can produce a fluent, confident statement that is simply invented: a quote nobody said, a law that does not exist, a reference with a plausible title and no paper behind it. This is usually called a hallucination. It happens because the model generates likely text, and a likely-sounding answer is not checked against the world.",
+        "So the useful habit has two parts. Write prompts that say what you want, who it is for and what the model should do when it does not know. And treat any fact that matters, such as a number, a name, a date or a source, as something to verify before you rely on it."
+      ],
+      "example": "Ask for \"three books about the history of maps\" and you may get two real books and a third with a believable title and author that do not exist. Ask instead for books \"you are confident exist, and say if you are unsure\", then look each one up: the list gets shorter and more trustworthy.",
+      "misconception": {
+        "belief": "If the answer sounds confident and detailed, it is probably correct.",
+        "reality": "Confidence and detail are features of fluent text, not evidence of truth. Invented answers are often just as detailed as real ones."
+      },
+      "tryIt": "Ask an assistant for a statistic together with its source. Then open the source and check that it exists and contains that number."
+    },
+    "es": {
+      "title": "Prompts, y por qué la respuesta puede estar mal",
+      "answer": "Un prompt es la instrucción que le das a un modelo: uno claro y concreto obtiene mejores respuestas, pero ningún prompt impide que el modelo afirme a veces algo falso con total seguridad.",
+      "explanation": [
+        "Un prompt es todo lo que le escribes al modelo: la pregunta, el contexto, el formato que quieres, ejemplos de una buena respuesta. Como el modelo continúa lo que recibe, el prompt da forma a la respuesta mucho más de lo que la mayoría espera. «Resume esto» y «Resume esto para un cliente en tres viñetas, sin términos técnicos» producen resultados muy distintos a partir del mismo texto.",
+        "Algunos errores no los causa el prompt. Un modelo puede producir una afirmación fluida y segura que es, sin más, inventada: una cita que nadie dijo, una ley que no existe, una referencia con un título verosímil y ningún artículo detrás. A esto se le suele llamar alucinación. Ocurre porque el modelo genera texto probable, y una respuesta que suena probable no se contrasta con el mundo.",
+        "Así que el hábito útil tiene dos partes. Escribe prompts que digan qué quieres, para quién es y qué debe hacer el modelo cuando no sepa algo. Y trata cualquier dato que importe, como una cifra, un nombre, una fecha o una fuente, como algo que hay que comprobar antes de fiarse de ello."
+      ],
+      "example": "Pide «tres libros sobre la historia de los mapas» y puede que recibas dos libros reales y un tercero con un título y un autor creíbles que no existen. Pide en cambio libros «que estés seguro de que existen, y avisa si dudas», y luego búscalos uno a uno: la lista se acorta y se vuelve más fiable.",
+      "misconception": {
+        "belief": "Si la respuesta suena segura y detallada, probablemente es correcta.",
+        "reality": "La seguridad y el detalle son rasgos de un texto fluido, no pruebas de que sea verdad. Las respuestas inventadas suelen ser igual de detalladas que las reales."
+      },
+      "tryIt": "Pide a un asistente un dato estadístico junto con su fuente. Después abre la fuente y comprueba que existe y que contiene esa cifra."
+    },
+    "pt": {
+      "title": "Prompts, e por que a resposta pode estar errada",
+      "answer": "Um prompt é a instrução que você dá a um modelo: um prompt claro e específico gera respostas melhores, mas nenhum prompt impede que o modelo às vezes afirme algo falso com toda a confiança.",
+      "explanation": [
+        "Um prompt é tudo o que você escreve para o modelo: a pergunta, o contexto, o formato que você quer, exemplos de uma boa resposta. Como o modelo continua aquilo que recebe, o prompt molda a resposta muito mais do que a maioria das pessoas imagina. \"Resuma isto\" e \"Resuma isto para um cliente em três tópicos, sem termos técnicos\" produzem resultados bem diferentes a partir do mesmo texto.",
+        "Alguns erros não são causados pelo prompt. Um modelo pode produzir uma afirmação fluente e confiante que é simplesmente inventada: uma citação que ninguém disse, uma lei que não existe, uma referência com um título plausível e nenhum artigo por trás. Isso costuma ser chamado de alucinação. Acontece porque o modelo gera texto provável, e uma resposta que soa provável não é conferida com o mundo.",
+        "Por isso o hábito útil tem duas partes. Escreva prompts que digam o que você quer, para quem é e o que o modelo deve fazer quando não souber algo. E trate qualquer dado importante, como um número, um nome, uma data ou uma fonte, como algo a ser verificado antes de confiar nele."
+      ],
+      "example": "Peça \"três livros sobre a história dos mapas\" e talvez você receba dois livros reais e um terceiro com título e autor convincentes que não existem. Peça, em vez disso, livros \"que você tem certeza de que existem, e avise se tiver dúvida\", e depois procure cada um: a lista fica menor e mais confiável.",
+      "misconception": {
+        "belief": "Se a resposta soa confiante e detalhada, provavelmente está correta.",
+        "reality": "Confiança e detalhe são características de um texto fluente, não provas de que ele é verdadeiro. Respostas inventadas costumam ser tão detalhadas quanto as reais."
+      },
+      "tryIt": "Peça a um assistente uma estatística junto com a fonte. Depois abra a fonte e verifique se ela existe e se contém esse número."
+    },
+    "fr": {
+      "title": "Les prompts, et pourquoi la réponse peut être fausse",
+      "answer": "Un prompt est l'instruction que vous donnez à un modèle : un prompt clair et précis obtient une meilleure réponse, mais aucun prompt n'empêche le modèle d'affirmer parfois quelque chose de faux avec assurance.",
+      "explanation": [
+        "Un prompt, c'est tout ce que vous écrivez au modèle : la question, le contexte, le format souhaité, des exemples de bonne réponse. Comme le modèle prolonge ce qu'on lui donne, le prompt façonne la réponse bien plus qu'on ne le croit. « Résume ceci » et « Résume ceci pour un client en trois points, sans termes techniques » donnent des résultats très différents à partir du même texte.",
+        "Certaines erreurs ne viennent pas du prompt. Un modèle peut produire une affirmation fluide et assurée qui est tout simplement inventée : une citation que personne n'a prononcée, une loi qui n'existe pas, une référence au titre plausible derrière laquelle il n'y a aucun article. On appelle généralement cela une hallucination. Elle se produit parce que le modèle génère du texte probable, et qu'une réponse qui sonne juste n'est pas confrontée au monde réel.",
+        "La bonne habitude a donc deux volets. Rédigez des prompts qui disent ce que vous voulez, pour qui c'est et ce que le modèle doit faire quand il ne sait pas. Et considérez toute donnée importante, qu'il s'agisse d'un chiffre, d'un nom, d'une date ou d'une source, comme quelque chose à vérifier avant de vous y fier."
+      ],
+      "example": "Demandez « trois livres sur l'histoire des cartes » et vous pourriez obtenir deux livres réels et un troisième au titre et à l'auteur crédibles, qui n'existent pas. Demandez plutôt des livres « dont tu es sûr qu'ils existent, et signale-le si tu as un doute », puis cherchez-les un par un : la liste raccourcit et devient plus fiable.",
+      "misconception": {
+        "belief": "Si la réponse paraît sûre d'elle et détaillée, elle est probablement correcte.",
+        "reality": "L'assurance et le détail sont des caractéristiques d'un texte fluide, pas des preuves de vérité. Les réponses inventées sont souvent tout aussi détaillées que les vraies."
+      },
+      "tryIt": "Demandez à un assistant une statistique accompagnée de sa source. Ouvrez ensuite la source et vérifiez qu'elle existe et qu'elle contient bien ce chiffre."
+    },
+    "de": {
+      "title": "Prompts – und warum die Antwort falsch sein kann",
+      "answer": "Ein Prompt ist die Anweisung, die Sie einem Modell geben: Ein klarer, konkreter Prompt bringt bessere Antworten, aber kein Prompt verhindert, dass ein Modell manchmal selbstsicher etwas Falsches behauptet.",
+      "explanation": [
+        "Ein Prompt ist alles, was Sie dem Modell schreiben: die Frage, den Hintergrund, das gewünschte Format, Beispiele für eine gute Antwort. Weil das Modell fortsetzt, was es bekommt, prägt der Prompt die Antwort stärker, als die meisten erwarten. „Fasse das zusammen“ und „Fasse das für einen Kunden in drei Stichpunkten ohne Fachbegriffe zusammen“ liefern aus demselben Text sehr unterschiedliche Ergebnisse.",
+        "Manche Fehler liegen nicht am Prompt. Ein Modell kann eine flüssige, selbstsichere Aussage erzeugen, die schlicht erfunden ist: ein Zitat, das niemand gesagt hat, ein Gesetz, das es nicht gibt, eine Quellenangabe mit glaubwürdigem Titel, hinter der kein Artikel steht. Das nennt man meist Halluzination. Sie entsteht, weil das Modell wahrscheinlichen Text erzeugt, und eine wahrscheinlich klingende Antwort wird nicht mit der Wirklichkeit abgeglichen.",
+        "Die nützliche Gewohnheit hat deshalb zwei Teile. Schreiben Sie Prompts, die sagen, was Sie wollen, für wen es ist und was das Modell tun soll, wenn es etwas nicht weiß. Und behandeln Sie jede wichtige Angabe, etwa eine Zahl, einen Namen, ein Datum oder eine Quelle, als etwas, das Sie prüfen, bevor Sie sich darauf verlassen."
+      ],
+      "example": "Fragen Sie nach „drei Büchern über die Geschichte der Landkarten“, und Sie bekommen vielleicht zwei echte Bücher und ein drittes mit glaubwürdigem Titel und Autor, die es nicht gibt. Fragen Sie stattdessen nach Büchern, „bei denen du sicher bist, dass es sie gibt, und sag Bescheid, wenn du unsicher bist“, und schlagen Sie dann jedes nach: Die Liste wird kürzer und verlässlicher.",
+      "misconception": {
+        "belief": "Wenn die Antwort selbstsicher und detailliert klingt, stimmt sie wahrscheinlich.",
+        "reality": "Selbstsicherheit und Detailreichtum sind Eigenschaften flüssigen Textes, keine Belege für Wahrheit. Erfundene Antworten sind oft genauso detailliert wie echte."
+      },
+      "tryIt": "Bitten Sie einen Assistenten um eine Statistik samt Quelle. Öffnen Sie dann die Quelle und prüfen Sie, ob es sie gibt und ob die Zahl darin steht."
+    },
+    "ja": {
+      "title": "プロンプトと、答えが間違うことがある理由",
+      "answer": "プロンプトとはモデルに与える指示のことです。明確で具体的なプロンプトほど良い答えが得られますが、どんなプロンプトでも、モデルが時折自信満々に誤ったことを述べるのを止めることはできません。",
+      "explanation": [
+        "プロンプトとは、モデルに向けて書くもののすべてです。質問、背景、求める形式、良い答えの例などが含まれます。モデルは与えられたものの続きを書くので、プロンプトは多くの人が思う以上に答えを左右します。同じ文章でも「これを要約して」と「これを顧客向けに、専門用語を使わず3つの箇条書きで要約して」とでは、まったく違う結果になります。",
+        "プロンプトのせいではない間違いもあります。モデルは、流暢で自信に満ちた、しかし単なる作り話の文を出すことがあります。誰も言っていない引用、存在しない法律、もっともらしい題名なのに実在しない論文などです。これは一般にハルシネーション(幻覚)と呼ばれます。モデルは起こりやすい文章を作っているだけで、もっともらしく聞こえる答えが現実と照らし合わされることはないために起こります。",
+        "ですから、役に立つ習慣は二つあります。何がほしいのか、誰のためのものか、わからないときにモデルはどうすべきかをプロンプトに書くこと。そして、数字、名前、日付、出典など大事な事実は、頼りにする前に確かめるべきものとして扱うことです。"
+      ],
+      "example": "「地図の歴史についての本を3冊」と頼むと、実在する本が2冊と、題名も著者ももっともらしいのに存在しない3冊目が返ってくることがあります。代わりに「実在すると確信できる本を挙げ、自信がなければそう言って」と頼み、1冊ずつ調べてみましょう。リストは短くなりますが、信頼できるものになります。",
+      "misconception": {
+        "belief": "自信があって詳しい答えなら、たぶん正しい。",
+        "reality": "自信や詳しさは流暢な文章の特徴であって、正しさの証拠ではありません。作り話の答えも、本物と同じくらい詳しいことがよくあります。"
+      },
+      "tryIt": "アシスタントに、ある統計の数字をその出典と一緒に尋ねてみましょう。次に出典を開き、それが実在し、その数字が本当に載っているかを確かめてください。"
+    },
+    "zh": {
+      "title": "提示词,以及答案为什么可能出错",
+      "answer": "提示词是你给模型的指令:清晰、具体的提示词能得到更好的回答,但任何提示词都无法阻止模型偶尔满怀自信地说出错误的内容。",
+      "explanation": [
+        "提示词就是你写给模型的全部内容:问题、背景、想要的格式、好答案的示例。由于模型会接着你给它的内容往下写,提示词对回答的影响比大多数人想象的要大。对同一段文字,“总结一下”和“用三个要点、不用专业术语,为客户总结一下”会产生截然不同的结果。",
+        "有些错误并不是提示词造成的。模型可能生成一段流畅、自信、但完全是编造的陈述:一句没人说过的引语、一条并不存在的法律、一个标题看似合理却根本没有对应论文的参考文献。这通常被称为“幻觉”。之所以会发生,是因为模型生成的是可能的文本,而一个听起来可能的答案并没有和现实世界核对过。",
+        "所以有用的习惯包括两部分。写提示词时,说清楚你想要什么、给谁用,以及模型在不知道时应该怎么做。对任何重要的事实,比如数字、人名、日期或出处,在依赖之前都要先核实。"
+      ],
+      "example": "请它推荐“三本关于地图历史的书”,你可能会得到两本真实存在的书,以及第三本书名和作者都很可信、却根本不存在的书。换个问法,请它列出“你确定存在的书,如果不确定就说明”,再逐一查找:清单会变短,但更可靠。",
+      "misconception": {
+        "belief": "如果回答听起来很自信、很详细,那它多半是对的。",
+        "reality": "自信和细节是流畅文本的特征,而不是真实性的证据。编造出来的答案往往和真实的答案一样详细。"
+      },
+      "tryIt": "请助手给出一个统计数字,并附上来源。然后打开这个来源,核实它是否存在、里面是否真的有这个数字。"
+    }
+  }
+}

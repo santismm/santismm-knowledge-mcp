@@ -1,0 +1,41 @@
+{
+  "slug": "start-here",
+  "updated": "2026-11-24",
+  "primers": [
+    "what-is-generative-ai",
+    "what-a-language-model-does",
+    "tokens-and-context",
+    "prompts-and-mistakes",
+    "model-vs-agent"
+  ],
+  "locales": {
+    "en": {
+      "title": "Start here: AI from zero",
+      "description": "Five short readings for anyone starting from scratch. Each one explains one idea in everyday language, names a common misconception, shows how to check it yourself, and leads into the deeper material on this site."
+    },
+    "es": {
+      "title": "Empieza aquí: IA desde cero",
+      "description": "Cinco lecturas breves para quien empieza de cero. Cada una explica una idea con lenguaje cotidiano, señala una confusión habitual, muestra cómo comprobarlo por tu cuenta y te lleva al contenido más profundo de este sitio."
+    },
+    "pt": {
+      "title": "Comece aqui: IA do zero",
+      "description": "Cinco leituras curtas para quem está começando do zero. Cada uma explica uma ideia em linguagem do dia a dia, aponta um equívoco comum, mostra como verificar por conta própria e leva ao conteúdo mais aprofundado deste site."
+    },
+    "fr": {
+      "title": "Commencez ici : l'IA depuis zéro",
+      "description": "Cinq lectures courtes pour partir de zéro. Chacune explique une idée avec des mots de tous les jours, signale une idée reçue fréquente, montre comment vérifier par vous-même et mène au contenu plus approfondi de ce site."
+    },
+    "de": {
+      "title": "Hier beginnen: KI von null an",
+      "description": "Fünf kurze Texte für alle, die ganz von vorn anfangen. Jeder erklärt eine Idee in Alltagssprache, benennt einen verbreiteten Irrtum, zeigt, wie Sie es selbst überprüfen können, und führt zu den vertiefenden Inhalten dieser Website."
+    },
+    "ja": {
+      "title": "ここから始める:ゼロからのAI",
+      "description": "まったく初めての人のための5つの短い読み物です。それぞれが一つの考え方を日常の言葉で説明し、よくある誤解を取り上げ、自分で確かめる方法を示し、このサイトのより詳しい内容へと案内します。"
+    },
+    "zh": {
+      "title": "从这里开始:零基础学人工智能",
+      "description": "五篇写给零基础读者的简短读物。每一篇都用日常语言讲清一个概念,指出一个常见误解,告诉你如何亲自验证,并引导你进入本站更深入的内容。"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "tokens-and-context",
+  "created": "2026-11-24",
+  "updated": "2026-11-24",
+  "version": "1.0",
+  "level": "intro",
+  "readingMinutes": 2,
+  "prerequisites": ["what-a-language-model-does"],
+  "next": [
+    { "kind": "knowledge", "slug": "context-engineering" },
+    { "kind": "knowledge", "slug": "agent-memory" },
+    { "kind": "lab", "slug": "llm-context-converter" },
+    { "kind": "primer", "slug": "prompts-and-mistakes" }
+  ],
+  "references": [
+    { "title": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2016)", "url": "https://arxiv.org/abs/1508.07909" },
+    { "title": "Lost in the Middle: How Language Models Use Long Contexts (Liu et al., 2023)", "url": "https://arxiv.org/abs/2307.03172" },
+    { "title": "Effective context engineering for AI agents (Anthropic)", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" }
+  ],
+  "evidence": {
+    "evidenceLevel": "theoretical",
+    "confidenceLevel": "high",
+    "sourceType": ["paper", "industry_observation"]
+  },
+  "locales": {
+    "en": {
+      "title": "Tokens and context: what the model can see",
+      "answer": "A model reads text as tokens, small pieces of words, and can only take into account the tokens that fit in its context window at that moment.",
+      "explanation": [
+        "Models do not read letters or whole words. They read tokens: a common word is usually a single token, while a rarer word is split into several pieces. In English a token is roughly three quarters of a word; in other languages, or in code, the same idea can take more tokens. The price, speed and limits of a model are all counted in tokens.",
+        "The context window is everything the model can see while it writes one answer: your instructions, the conversation so far, any document you pasted and the answer it is producing. It has a fixed size. When a conversation grows past it, the product drops or summarises the oldest parts, and the model simply no longer has them.",
+        "A bigger window is not the same as better attention. Studies have found that models use information at the beginning and the end of a long context more reliably than information buried in the middle. Putting the important instruction where it cannot be missed, and leaving out what is not needed, usually helps more than adding everything."
+      ],
+      "example": "A long chat about planning a trip starts with \"I am vegetarian\". Two hours and many messages later, the assistant suggests a steakhouse. Nothing broke: that first message no longer fits in what the model can see, or it is buried under everything that came after it.",
+      "misconception": {
+        "belief": "The assistant remembers everything I have ever told it.",
+        "reality": "It sees only what is inside its context window right now. Anything else is gone, unless the product stores it separately, for example in a memory feature, and puts it back into the context."
+      },
+      "tryIt": "Paste a long document into an assistant and ask about a detail from its middle, then about one from its first lines. Then repeat the middle detail at the end of your question and ask again."
+    },
+    "es": {
+      "title": "Tokens y contexto: lo que el modelo puede ver",
+      "answer": "Un modelo lee el texto como tokens, pequeños trozos de palabras, y solo puede tener en cuenta los tokens que caben en su ventana de contexto en ese momento.",
+      "explanation": [
+        "Los modelos no leen letras ni palabras enteras. Leen tokens: una palabra frecuente suele ser un solo token, mientras que una palabra rara se parte en varios trozos. En inglés, un token equivale más o menos a tres cuartos de palabra; en otros idiomas, como el español, o en código, la misma idea puede ocupar más tokens. El precio, la velocidad y los límites de un modelo se cuentan en tokens.",
+        "La ventana de contexto es todo lo que el modelo puede ver mientras escribe una respuesta: tus instrucciones, la conversación hasta ese punto, cualquier documento que hayas pegado y la propia respuesta que está generando. Tiene un tamaño fijo. Cuando la conversación lo supera, el producto descarta o resume las partes más antiguas, y el modelo sencillamente deja de tenerlas.",
+        "Una ventana más grande no equivale a mejor atención. Varios estudios han visto que los modelos aprovechan con más fiabilidad la información del principio y del final de un contexto largo que la que queda enterrada en medio. Poner la instrucción importante donde no se pueda pasar por alto, y quitar lo que no hace falta, suele ayudar más que añadirlo todo."
+      ],
+      "example": "Una conversación larga para planificar un viaje empieza con «soy vegetariano». Dos horas y muchos mensajes después, el asistente propone un asador. No se ha roto nada: ese primer mensaje ya no cabe en lo que el modelo puede ver, o ha quedado sepultado bajo todo lo que vino después.",
+      "misconception": {
+        "belief": "El asistente recuerda todo lo que le he dicho alguna vez.",
+        "reality": "Solo ve lo que está ahora mismo dentro de su ventana de contexto. Lo demás ha desaparecido, salvo que el producto lo guarde aparte, por ejemplo en una función de memoria, y lo vuelva a meter en el contexto."
+      },
+      "tryIt": "Pega un documento largo en un asistente y pregúntale por un detalle de la mitad y luego por uno de las primeras líneas. Después repite el detalle de la mitad al final de tu pregunta y vuelve a preguntar."
+    },
+    "pt": {
+      "title": "Tokens e contexto: o que o modelo consegue ver",
+      "answer": "Um modelo lê o texto como tokens, pequenos pedaços de palavras, e só consegue levar em conta os tokens que cabem na sua janela de contexto naquele momento.",
+      "explanation": [
+        "Os modelos não leem letras nem palavras inteiras. Eles leem tokens: uma palavra comum costuma ser um único token, enquanto uma palavra rara é dividida em vários pedaços. Em inglês, um token equivale mais ou menos a três quartos de palavra; em outros idiomas, como o português, ou em código, a mesma ideia pode ocupar mais tokens. O preço, a velocidade e os limites de um modelo são contados em tokens.",
+        "A janela de contexto é tudo o que o modelo consegue ver enquanto escreve uma resposta: suas instruções, a conversa até ali, qualquer documento que você colou e a própria resposta que ele está gerando. Ela tem um tamanho fixo. Quando a conversa passa desse tamanho, o produto descarta ou resume as partes mais antigas, e o modelo simplesmente deixa de tê-las.",
+        "Uma janela maior não é o mesmo que atenção melhor. Estudos observaram que os modelos aproveitam com mais confiabilidade as informações do começo e do fim de um contexto longo do que as que ficam enterradas no meio. Colocar a instrução importante onde ela não possa passar despercebida, e tirar o que não é necessário, costuma ajudar mais do que acrescentar tudo."
+      ],
+      "example": "Uma conversa longa para planejar uma viagem começa com \"sou vegetariano\". Duas horas e muitas mensagens depois, o assistente sugere uma churrascaria. Nada quebrou: essa primeira mensagem já não cabe no que o modelo consegue ver, ou ficou soterrada debaixo de tudo o que veio depois.",
+      "misconception": {
+        "belief": "O assistente lembra de tudo o que eu já disse a ele.",
+        "reality": "Ele só vê o que está agora dentro da sua janela de contexto. O resto sumiu, a não ser que o produto guarde isso à parte, por exemplo num recurso de memória, e coloque de volta no contexto."
+      },
+      "tryIt": "Cole um documento longo num assistente e pergunte sobre um detalhe do meio e depois sobre um das primeiras linhas. Em seguida, repita o detalhe do meio no fim da sua pergunta e pergunte de novo."
+    },
+    "fr": {
+      "title": "Tokens et contexte : ce que le modèle peut voir",
+      "answer": "Un modèle lit le texte sous forme de tokens, de petits morceaux de mots, et ne peut tenir compte que des tokens qui tiennent dans sa fenêtre de contexte à ce moment-là.",
+      "explanation": [
+        "Les modèles ne lisent ni des lettres ni des mots entiers. Ils lisent des tokens : un mot courant correspond généralement à un seul token, alors qu'un mot rare est découpé en plusieurs morceaux. En anglais, un token représente à peu près trois quarts de mot ; dans d'autres langues, comme le français, ou dans du code, la même idée peut occuper davantage de tokens. Le prix, la vitesse et les limites d'un modèle se comptent en tokens.",
+        "La fenêtre de contexte, c'est tout ce que le modèle peut voir pendant qu'il rédige une réponse : vos instructions, la conversation jusque-là, tout document que vous avez collé et la réponse qu'il est en train de produire. Sa taille est fixe. Quand la conversation la dépasse, le produit supprime ou résume les parties les plus anciennes, et le modèle ne les a tout simplement plus.",
+        "Une fenêtre plus grande ne garantit pas une meilleure attention. Des études ont montré que les modèles exploitent plus fiablement les informations placées au début et à la fin d'un long contexte que celles enfouies au milieu. Placer l'instruction importante là où elle ne peut pas échapper, et retirer ce qui n'est pas utile, aide généralement plus que de tout ajouter."
+      ],
+      "example": "Une longue conversation pour organiser un voyage commence par « je suis végétarien ». Deux heures et de nombreux messages plus tard, l'assistant propose un grill. Rien n'est cassé : ce premier message ne tient plus dans ce que le modèle peut voir, ou il est enfoui sous tout ce qui a suivi.",
+      "misconception": {
+        "belief": "L'assistant se souvient de tout ce que je lui ai jamais dit.",
+        "reality": "Il ne voit que ce qui se trouve actuellement dans sa fenêtre de contexte. Le reste a disparu, sauf si le produit le conserve à part, par exemple dans une fonction de mémoire, et le réinjecte dans le contexte."
+      },
+      "tryIt": "Collez un long document dans un assistant et interrogez-le sur un détail situé au milieu, puis sur un détail des premières lignes. Répétez ensuite le détail du milieu à la fin de votre question et reposez-la."
+    },
+    "de": {
+      "title": "Tokens und Kontext: was das Modell sehen kann",
+      "answer": "Ein Modell liest Text als Tokens, also als kleine Wortstücke, und kann nur die Tokens berücksichtigen, die in diesem Moment in sein Kontextfenster passen.",
+      "explanation": [
+        "Modelle lesen weder Buchstaben noch ganze Wörter. Sie lesen Tokens: Ein häufiges Wort ist meist ein einziges Token, ein seltenes Wort wird in mehrere Stücke zerlegt. Im Englischen entspricht ein Token ungefähr einem Dreiviertelwort; in anderen Sprachen wie Deutsch oder in Code braucht derselbe Gedanke oft mehr Tokens. Preis, Geschwindigkeit und Grenzen eines Modells werden alle in Tokens gezählt.",
+        "Das Kontextfenster ist alles, was das Modell sieht, während es eine Antwort schreibt: Ihre Anweisungen, die bisherige Unterhaltung, jedes eingefügte Dokument und die Antwort, die gerade entsteht. Es hat eine feste Größe. Wächst die Unterhaltung darüber hinaus, verwirft oder kürzt das Produkt die ältesten Teile, und das Modell hat sie dann schlicht nicht mehr.",
+        "Ein größeres Fenster bedeutet nicht bessere Aufmerksamkeit. Studien haben gezeigt, dass Modelle Informationen am Anfang und am Ende eines langen Kontexts zuverlässiger nutzen als solche, die in der Mitte vergraben sind. Die wichtige Anweisung dorthin zu setzen, wo sie nicht zu übersehen ist, und Unnötiges wegzulassen, hilft meist mehr, als alles hinzuzufügen."
+      ],
+      "example": "Eine lange Unterhaltung zur Reiseplanung beginnt mit „Ich bin Vegetarier“. Zwei Stunden und viele Nachrichten später schlägt der Assistent ein Steakhaus vor. Kaputt ist nichts: Die erste Nachricht passt nicht mehr in das, was das Modell sieht, oder sie ist unter allem begraben, was danach kam.",
+      "misconception": {
+        "belief": "Der Assistent erinnert sich an alles, was ich ihm je gesagt habe.",
+        "reality": "Er sieht nur, was gerade in seinem Kontextfenster steht. Alles andere ist weg, es sei denn, das Produkt speichert es separat, etwa in einer Gedächtnisfunktion, und fügt es wieder in den Kontext ein."
+      },
+      "tryIt": "Fügen Sie ein langes Dokument in einen Assistenten ein und fragen Sie nach einem Detail aus der Mitte, dann nach einem aus den ersten Zeilen. Wiederholen Sie anschließend das Detail aus der Mitte am Ende Ihrer Frage und fragen Sie erneut."
+    },
+    "ja": {
+      "title": "トークンとコンテキスト:モデルに見えているもの",
+      "answer": "モデルは文章をトークンという言葉の小さなかけらとして読み、その時点でコンテキストウィンドウに収まるトークンだけを考慮できます。",
+      "explanation": [
+        "モデルは文字や単語をそのまま読んでいるわけではありません。トークンを読んでいます。よく使われる単語はたいてい一つのトークンですが、珍しい単語はいくつかのかけらに分けられます。英語では1トークンがおよそ4分の3語に相当しますが、日本語のような他の言語やプログラムのコードでは、同じ内容により多くのトークンが必要になることがあります。モデルの料金、速度、上限はすべてトークンで数えられます。",
+        "コンテキストウィンドウとは、モデルが一つの答えを書いている間に見えているもののすべてです。あなたの指示、そこまでの会話、貼り付けた文書、そして書いている最中の答えも含まれます。大きさは決まっています。会話がそれを超えると、製品が古い部分を捨てたり要約したりするので、モデルにはもうその部分がありません。",
+        "ウィンドウが大きければ注意力が高まるわけではありません。研究によると、モデルは長いコンテキストの最初と最後にある情報を、真ん中に埋もれた情報よりも確実に使うことがわかっています。重要な指示を見落とされない場所に置き、不要なものを省くほうが、すべてを詰め込むより効果的なことが多いのです。"
+      ],
+      "example": "旅行の計画を立てる長い会話が「私はベジタリアンです」という一言で始まったとします。2時間後、たくさんのやり取りの末に、アシスタントがステーキハウスを勧めてきました。故障ではありません。最初のメッセージがモデルに見える範囲に収まらなくなったか、その後のやり取りの下に埋もれてしまったのです。",
+      "misconception": {
+        "belief": "アシスタントは、私がこれまでに話したことをすべて覚えている。",
+        "reality": "見えているのは、今コンテキストウィンドウの中にあるものだけです。それ以外は消えています。ただし、製品がメモリー機能などで別に保存し、コンテキストに戻している場合は別です。"
+      },
+      "tryIt": "長い文書をアシスタントに貼り付け、真ん中あたりの細かい点と、冒頭の数行にある点についてそれぞれ質問してみましょう。次に、真ん中の点を質問の最後にもう一度書き添えて、同じことを聞き直してください。"
+    },
+    "zh": {
+      "title": "词元与上下文:模型能看到什么",
+      "answer": "模型以词元(token,也就是词语的小片段)来读取文本,而且只能考虑当下能放进其上下文窗口的那些词元。",
+      "explanation": [
+        "模型读的既不是字母,也不是完整的词,而是词元。常见的词通常是一个词元,罕见的词会被拆成几个片段。在英语中,一个词元大约相当于四分之三个单词;在中文等其他语言或代码中,表达同样的意思可能需要更多词元。模型的价格、速度和各种上限,都是按词元来计算的。",
+        "上下文窗口是模型在写一个回答时能看到的全部内容:你的指令、到目前为止的对话、你粘贴的任何文档,以及它正在生成的回答本身。窗口的大小是固定的。当对话超出这个大小时,产品会丢弃或概括最早的部分,模型也就再也看不到它们了。",
+        "窗口更大并不等于注意力更好。研究发现,对于长上下文,模型利用开头和结尾信息的可靠程度,要高于利用埋在中间的信息。把重要的指令放在不会被忽略的位置,并去掉不需要的内容,通常比把所有东西都塞进去更有效。"
+      ],
+      "example": "一段规划旅行的长对话以“我吃素”开头。两个小时、许多条消息之后,助手推荐了一家牛排馆。并没有什么东西坏掉:第一条消息已经不在模型能看到的范围里了,或者被后来的大量内容淹没了。",
+      "misconception": {
+        "belief": "助手记得我对它说过的所有话。",
+        "reality": "它只能看到此刻上下文窗口里的内容,其余的都已经消失,除非产品另外保存了这些内容(例如通过记忆功能),并把它们重新放回上下文中。"
+      },
+      "tryIt": "把一份长文档粘贴给助手,先问文档中间的一个细节,再问开头几行里的一个细节。然后在问题末尾再写一遍那个中间的细节,重新提问。"
+    }
+  }
+}

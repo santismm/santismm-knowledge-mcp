@@ -1,0 +1,131 @@
+{
+  "slug": "model-vs-agent",
+  "created": "2026-11-24",
+  "updated": "2026-11-24",
+  "version": "1.0",
+  "level": "intro",
+  "readingMinutes": 2,
+  "prerequisites": ["what-a-language-model-does"],
+  "next": [
+    { "kind": "knowledge", "slug": "ai-agent" },
+    { "kind": "knowledge", "slug": "tool-use" },
+    { "kind": "knowledge", "slug": "harness-engineering" },
+    { "kind": "lab", "slug": "model-agent-harness" }
+  ],
+  "references": [
+    { "title": "Building effective agents (Anthropic)", "url": "https://www.anthropic.com/research/building-effective-agents" },
+    { "title": "ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2023)", "url": "https://arxiv.org/abs/2210.03629" }
+  ],
+  "evidence": {
+    "evidenceLevel": "industry_observation",
+    "confidenceLevel": "high",
+    "sourceType": ["paper", "industry_observation"]
+  },
+  "locales": {
+    "en": {
+      "title": "Model or agent: what is the difference?",
+      "answer": "A model answers once from what it is given; an agent puts a model in a loop where it can use tools, look at the results and keep working towards a goal.",
+      "explanation": [
+        "On its own, a model takes text in and gives text out. It cannot look anything up, click anything or check its own answer against the world. Each answer is a single step.",
+        "An agent is a system built around a model. The model is asked what to do next; it can choose a tool, such as a search, a calculator, a database query or sending an email; the system runs that tool and hands the result back; and the model decides the next step. The loop continues until the goal is met or something stops it.",
+        "That loop is what makes agents useful and what makes them risky. The same agent that can book a meeting can book the wrong one, and a mistake in step two can be carried into every step after it. So agents need limits around them: which tools they may use, when a person must approve, and how their work is checked. This site calls that surrounding layer the harness."
+      ],
+      "example": "Ask a chat model \"what is the weather in Lisbon tomorrow?\" and it can only guess from old training text. An agent with a weather tool calls the service, reads the forecast and answers with today's data, and it could go on to move your outdoor meeting if it had permission to use your calendar.",
+      "misconception": {
+        "belief": "An agent is a smarter, more advanced model.",
+        "reality": "An agent usually runs on the same kind of model. What changes is the system around it: the tools, the loop and the rules that decide what it is allowed to do."
+      },
+      "tryIt": "In the Lab linked below, sort twelve real cases into model, agent or harness, and look closely at the ones you get wrong."
+    },
+    "es": {
+      "title": "Modelo o agente: ¿en qué se diferencian?",
+      "answer": "Un modelo responde una vez con lo que se le da; un agente mete al modelo en un bucle en el que puede usar herramientas, ver los resultados y seguir trabajando hacia un objetivo.",
+      "explanation": [
+        "Por sí solo, un modelo recibe texto y devuelve texto. No puede consultar nada, pulsar nada ni contrastar su propia respuesta con el mundo. Cada respuesta es un único paso.",
+        "Un agente es un sistema construido alrededor de un modelo. Al modelo se le pregunta qué hacer a continuación; puede elegir una herramienta, como una búsqueda, una calculadora, una consulta a una base de datos o el envío de un correo; el sistema ejecuta esa herramienta y le devuelve el resultado; y el modelo decide el siguiente paso. El bucle sigue hasta que se cumple el objetivo o algo lo detiene.",
+        "Ese bucle es lo que hace útiles a los agentes y también lo que los hace arriesgados. El mismo agente que puede reservar una reunión puede reservar la equivocada, y un error en el segundo paso puede arrastrarse a todos los siguientes. Por eso los agentes necesitan límites a su alrededor: qué herramientas pueden usar, cuándo tiene que aprobar una persona y cómo se comprueba su trabajo. En este sitio a esa capa que lo rodea la llamamos arnés (harness)."
+      ],
+      "example": "Pregunta a un modelo de chat «¿qué tiempo hará mañana en Lisboa?» y solo podrá adivinarlo a partir de textos de entrenamiento antiguos. Un agente con una herramienta meteorológica llama al servicio, lee la previsión y responde con datos de hoy, y podría llegar a cambiar de sitio tu reunión al aire libre si tuviera permiso para usar tu calendario.",
+      "misconception": {
+        "belief": "Un agente es un modelo más listo y más avanzado.",
+        "reality": "Un agente suele funcionar con el mismo tipo de modelo. Lo que cambia es el sistema que lo rodea: las herramientas, el bucle y las reglas que deciden qué se le permite hacer."
+      },
+      "tryIt": "En el Lab enlazado abajo, clasifica doce casos reales como modelo, agente o arnés, y fíjate bien en los que falles."
+    },
+    "pt": {
+      "title": "Modelo ou agente: qual é a diferença?",
+      "answer": "Um modelo responde uma vez com o que recebe; um agente coloca o modelo num ciclo em que ele pode usar ferramentas, olhar os resultados e continuar trabalhando rumo a um objetivo.",
+      "explanation": [
+        "Sozinho, um modelo recebe texto e devolve texto. Ele não consegue consultar nada, clicar em nada nem conferir a própria resposta com o mundo. Cada resposta é uma única etapa.",
+        "Um agente é um sistema construído em volta de um modelo. O modelo é perguntado sobre o que fazer a seguir; ele pode escolher uma ferramenta, como uma busca, uma calculadora, uma consulta a um banco de dados ou o envio de um e-mail; o sistema executa essa ferramenta e devolve o resultado; e o modelo decide a próxima etapa. O ciclo continua até o objetivo ser atingido ou algo interrompê-lo.",
+        "Esse ciclo é o que torna os agentes úteis e também o que os torna arriscados. O mesmo agente que consegue marcar uma reunião pode marcar a errada, e um erro na segunda etapa pode ser levado para todas as seguintes. Por isso os agentes precisam de limites em volta deles: quais ferramentas podem usar, quando uma pessoa precisa aprovar e como o trabalho deles é verificado. Neste site, chamamos essa camada em volta de harness."
+      ],
+      "example": "Pergunte a um modelo de chat \"como vai estar o tempo amanhã em Lisboa?\" e ele só vai conseguir chutar a partir de textos de treinamento antigos. Um agente com uma ferramenta de previsão do tempo chama o serviço, lê a previsão e responde com dados de hoje, e poderia até remarcar sua reunião ao ar livre se tivesse permissão para usar sua agenda.",
+      "misconception": {
+        "belief": "Um agente é um modelo mais inteligente e mais avançado.",
+        "reality": "Um agente normalmente roda com o mesmo tipo de modelo. O que muda é o sistema em volta: as ferramentas, o ciclo e as regras que decidem o que ele pode fazer."
+      },
+      "tryIt": "No Lab indicado abaixo, classifique doze casos reais como modelo, agente ou harness, e preste atenção nos que você errar."
+    },
+    "fr": {
+      "title": "Modèle ou agent : quelle différence ?",
+      "answer": "Un modèle répond une seule fois à partir de ce qu'on lui donne ; un agent place le modèle dans une boucle où il peut utiliser des outils, observer les résultats et continuer à travailler vers un objectif.",
+      "explanation": [
+        "À lui seul, un modèle reçoit du texte et renvoie du texte. Il ne peut rien consulter, rien cliquer, ni confronter sa propre réponse au monde réel. Chaque réponse est une étape unique.",
+        "Un agent est un système construit autour d'un modèle. On demande au modèle quoi faire ensuite ; il peut choisir un outil, comme une recherche, une calculatrice, une requête dans une base de données ou l'envoi d'un e-mail ; le système exécute cet outil et lui renvoie le résultat ; et le modèle décide de l'étape suivante. La boucle continue jusqu'à ce que l'objectif soit atteint ou que quelque chose l'arrête.",
+        "C'est cette boucle qui rend les agents utiles, et c'est aussi elle qui les rend risqués. Le même agent capable de réserver une réunion peut réserver la mauvaise, et une erreur à la deuxième étape peut se propager à toutes les suivantes. Les agents ont donc besoin de limites autour d'eux : quels outils ils peuvent utiliser, quand une personne doit approuver, et comment leur travail est vérifié. Sur ce site, nous appelons cette couche qui les entoure le harnais (harness)."
+      ],
+      "example": "Demandez à un modèle conversationnel « quel temps fera-t-il demain à Lisbonne ? » et il ne pourra que deviner à partir de textes d'entraînement anciens. Un agent doté d'un outil météo appelle le service, lit la prévision et répond avec les données du jour ; il pourrait même déplacer votre réunion en plein air s'il avait l'autorisation d'utiliser votre agenda.",
+      "misconception": {
+        "belief": "Un agent est un modèle plus intelligent et plus avancé.",
+        "reality": "Un agent fonctionne généralement avec le même type de modèle. Ce qui change, c'est le système qui l'entoure : les outils, la boucle et les règles qui décident de ce qu'il a le droit de faire."
+      },
+      "tryIt": "Dans le Lab indiqué ci-dessous, classez douze cas réels en modèle, agent ou harnais, et regardez de près ceux où vous vous trompez."
+    },
+    "de": {
+      "title": "Modell oder Agent: Was ist der Unterschied?",
+      "answer": "Ein Modell antwortet einmal auf Grundlage dessen, was es bekommt; ein Agent setzt ein Modell in eine Schleife, in der es Werkzeuge nutzen, die Ergebnisse betrachten und weiter auf ein Ziel hinarbeiten kann.",
+      "explanation": [
+        "Für sich allein nimmt ein Modell Text entgegen und gibt Text aus. Es kann nichts nachschlagen, nichts anklicken und seine eigene Antwort nicht mit der Wirklichkeit abgleichen. Jede Antwort ist ein einzelner Schritt.",
+        "Ein Agent ist ein System, das um ein Modell herum gebaut ist. Das Modell wird gefragt, was als Nächstes zu tun ist; es kann ein Werkzeug wählen, etwa eine Suche, einen Taschenrechner, eine Datenbankabfrage oder das Versenden einer E-Mail; das System führt dieses Werkzeug aus und gibt das Ergebnis zurück; und das Modell entscheidet über den nächsten Schritt. Die Schleife läuft weiter, bis das Ziel erreicht ist oder etwas sie stoppt.",
+        "Genau diese Schleife macht Agenten nützlich, und sie macht sie auch riskant. Derselbe Agent, der einen Termin buchen kann, kann auch den falschen buchen, und ein Fehler im zweiten Schritt kann sich in jeden weiteren Schritt fortsetzen. Deshalb brauchen Agenten Grenzen um sich herum: welche Werkzeuge sie nutzen dürfen, wann ein Mensch zustimmen muss und wie ihre Arbeit geprüft wird. Diese umgebende Schicht nennen wir auf dieser Website den Harness."
+      ],
+      "example": "Fragen Sie ein Chat-Modell „Wie wird das Wetter morgen in Lissabon?“, und es kann nur anhand alter Trainingstexte raten. Ein Agent mit einem Wetter-Werkzeug ruft den Dienst auf, liest die Vorhersage und antwortet mit aktuellen Daten, und er könnte sogar Ihr Treffen im Freien verschieben, wenn er Ihren Kalender benutzen dürfte.",
+      "misconception": {
+        "belief": "Ein Agent ist ein klügeres, fortschrittlicheres Modell.",
+        "reality": "Ein Agent läuft meist mit derselben Art von Modell. Was sich ändert, ist das System drumherum: die Werkzeuge, die Schleife und die Regeln, die festlegen, was er tun darf."
+      },
+      "tryIt": "Ordnen Sie im unten verlinkten Lab zwölf echte Fälle als Modell, Agent oder Harness ein, und schauen Sie sich die genau an, bei denen Sie danebenliegen."
+    },
+    "ja": {
+      "title": "モデルとエージェントの違いは?",
+      "answer": "モデルは与えられたものから一度だけ答えます。エージェントはモデルをループの中に置き、道具を使い、結果を確かめながら、目標に向かって作業を続けられるようにしたものです。",
+      "explanation": [
+        "モデルは単体では、文章を受け取って文章を返すだけです。何かを調べることも、何かをクリックすることも、自分の答えを現実と照らし合わせることもできません。一つ一つの答えは、それぞれ1回きりのステップです。",
+        "エージェントは、モデルの周りに組み立てられたシステムです。モデルは次に何をすべきかを問われ、検索、計算機、データベースへの問い合わせ、メールの送信などの道具を選べます。システムがその道具を実行して結果をモデルに返し、モデルが次のステップを決めます。このループは、目標が達成されるか、何かがそれを止めるまで続きます。",
+        "このループこそがエージェントを便利にし、同時に危険にもしています。会議を予約できるエージェントは、間違った会議を予約することもできますし、2番目のステップでの誤りがその後のすべてのステップに持ち越されることもあります。だからエージェントには周りに制限が必要です。どの道具を使ってよいか、いつ人が承認しなければならないか、作業をどう確認するか。このサイトでは、その周りの層をハーネスと呼んでいます。"
+      ],
+      "example": "チャットモデルに「明日のリスボンの天気は?」と聞いても、古い学習データから推測するしかありません。天気の道具を持ったエージェントなら、サービスを呼び出して予報を読み、今日のデータで答えます。カレンダーを使う許可があれば、屋外の打ち合わせの予定を移すことさえできるでしょう。",
+      "misconception": {
+        "belief": "エージェントとは、より賢くて高度なモデルのことだ。",
+        "reality": "エージェントはたいてい同じ種類のモデルで動いています。変わるのはその周りのシステム、つまり道具、ループ、そして何をしてよいかを決めるルールです。"
+      },
+      "tryIt": "下にリンクしたLabで、12の実例をモデル・エージェント・ハーネスに分類し、間違えたものをよく見直してみてください。"
+    },
+    "zh": {
+      "title": "模型还是智能体:区别在哪里?",
+      "answer": "模型根据给它的内容回答一次;智能体则把模型放进一个循环,让它可以使用工具、查看结果,并持续朝着目标工作。",
+      "explanation": [
+        "单独的模型只是输入文本、输出文本。它不能查询任何东西,不能点击任何东西,也不能把自己的回答与现实世界核对。每一个回答都只是单独的一步。",
+        "智能体是围绕模型搭建的系统。系统会问模型下一步该做什么;模型可以选择一个工具,比如搜索、计算器、数据库查询或发送邮件;系统执行这个工具并把结果交还给模型;然后模型决定下一步。这个循环会一直持续,直到目标达成或有什么让它停下来。",
+        "正是这个循环让智能体变得有用,也让它变得有风险。能帮你预订会议的智能体,也可能订错会议;第二步里的一个错误,可能被带进之后的每一步。所以智能体周围需要设置限制:它可以使用哪些工具,什么时候必须由人来批准,以及如何检查它的工作。本站把这层外围称为“驾驭层”(harness)。"
+      ],
+      "example": "问聊天模型“明天里斯本天气怎么样?”,它只能根据过时的训练文本猜测。拥有天气工具的智能体会调用天气服务、读取预报,并用今天的数据回答;如果它有权限使用你的日历,甚至可以把你的户外会议改个时间。",
+      "misconception": {
+        "belief": "智能体就是更聪明、更先进的模型。",
+        "reality": "智能体通常运行在同一类模型上。变化的是它周围的系统:工具、循环,以及决定它可以做什么的规则。"
+      },
+      "tryIt": "在下方链接的 Lab 里,把十二个真实案例分别归为模型、智能体或驾驭层,并仔细看看你答错的那些。"
+    }
+  }
+}

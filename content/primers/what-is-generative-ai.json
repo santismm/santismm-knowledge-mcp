@@ -1,0 +1,129 @@
+{
+  "slug": "what-is-generative-ai",
+  "created": "2026-11-24",
+  "updated": "2026-11-24",
+  "version": "1.0",
+  "level": "intro",
+  "readingMinutes": 2,
+  "prerequisites": [],
+  "next": [
+    { "kind": "knowledge", "slug": "foundation-models" },
+    { "kind": "primer", "slug": "what-a-language-model-does" }
+  ],
+  "references": [
+    { "title": "On the Opportunities and Risks of Foundation Models (Bommasani et al., 2021)", "url": "https://arxiv.org/abs/2108.07258" },
+    { "title": "Attention Is All You Need (Vaswani et al., 2017)", "url": "https://arxiv.org/abs/1706.03762" }
+  ],
+  "evidence": {
+    "evidenceLevel": "theoretical",
+    "confidenceLevel": "high",
+    "sourceType": ["paper"]
+  },
+  "locales": {
+    "en": {
+      "title": "What is generative AI?",
+      "answer": "Generative AI is software that produces new text, images or sound from patterns it learned from a very large number of examples.",
+      "explanation": [
+        "Most software you use follows rules someone wrote down: if the total is over a limit, show a warning. Generative AI works differently. Nobody writes its rules. Instead, a model is shown an enormous amount of text, images or audio, and it learns which pieces tend to follow which. Asked to continue a sentence, it produces the continuation that best fits everything it has seen.",
+        "That is why it can write an email, summarise a report or draw a picture it has never seen before: it is not copying a stored answer, it is producing a new one that fits the patterns. It is also why it can be confidently wrong. The model is built to produce something plausible, and plausible is not the same as true.",
+        "Generative AI is one part of artificial intelligence, not all of it. A spam filter or a route planner is AI too, but it chooses between options rather than producing new content. The systems that made the term famous, such as chat assistants, are generative models with a conversation built around them."
+      ],
+      "example": "When your phone suggests the next word as you type, it is doing a tiny version of the same thing: predicting what usually comes next. A chat assistant does this at far greater scale, one piece after another, until it has written a full answer.",
+      "misconception": {
+        "belief": "The model looks the answer up in a database, so if it says something it must be stored somewhere.",
+        "reality": "There is no table of answers. The model generates each answer fresh from learned patterns, which is why two runs of the same question can differ and why an answer can sound right and still be invented."
+      },
+      "tryIt": "Ask a chat assistant the same question twice, in two new conversations, and compare the answers. Then ask it for a source for one specific claim and check whether that source exists and says what it claims."
+    },
+    "es": {
+      "title": "¿Qué es la IA generativa?",
+      "answer": "La IA generativa es software que produce texto, imágenes o sonido nuevos a partir de patrones que aprendió de una cantidad enorme de ejemplos.",
+      "explanation": [
+        "Casi todo el software que usas sigue reglas que alguien escribió: si el total supera un límite, muestra un aviso. La IA generativa funciona de otra manera. Nadie escribe sus reglas. A un modelo se le enseña una cantidad enorme de textos, imágenes o audio, y aprende qué piezas suelen ir detrás de cuáles. Si le pides que continúe una frase, produce la continuación que mejor encaja con todo lo que ha visto.",
+        "Por eso puede escribir un correo, resumir un informe o dibujar una imagen que nunca ha visto: no copia una respuesta guardada, produce una nueva que encaja con los patrones. Y por eso mismo puede equivocarse con total seguridad. El modelo está hecho para producir algo verosímil, y verosímil no es lo mismo que verdadero.",
+        "La IA generativa es una parte de la inteligencia artificial, no toda. Un filtro de spam o un planificador de rutas también son IA, pero eligen entre opciones en lugar de crear contenido nuevo. Los sistemas que hicieron famoso el término, como los asistentes de chat, son modelos generativos con una conversación construida a su alrededor."
+      ],
+      "example": "Cuando el teclado del móvil te sugiere la siguiente palabra mientras escribes, hace una versión diminuta de lo mismo: predecir lo que suele venir después. Un asistente de chat lo hace a una escala muchísimo mayor, pieza a pieza, hasta escribir una respuesta completa.",
+      "misconception": {
+        "belief": "El modelo busca la respuesta en una base de datos, así que si dice algo es que está guardado en algún sitio.",
+        "reality": "No hay una tabla de respuestas. El modelo genera cada respuesta de nuevo a partir de patrones aprendidos; por eso dos intentos con la misma pregunta pueden dar resultados distintos, y por eso una respuesta puede sonar bien y ser inventada."
+      },
+      "tryIt": "Haz la misma pregunta a un asistente dos veces, en dos conversaciones nuevas, y compara las respuestas. Después pídele la fuente de una afirmación concreta y comprueba si esa fuente existe y dice lo que afirma."
+    },
+    "pt": {
+      "title": "O que é IA generativa?",
+      "answer": "IA generativa é um software que produz textos, imagens ou sons novos a partir de padrões que aprendeu com uma quantidade enorme de exemplos.",
+      "explanation": [
+        "Quase todo software que você usa segue regras que alguém escreveu: se o total passar de um limite, mostre um aviso. A IA generativa funciona de outro jeito. Ninguém escreve as regras dela. Um modelo é exposto a uma quantidade enorme de textos, imagens ou áudios e aprende quais pedaços costumam vir depois de quais. Quando você pede que ele continue uma frase, ele produz a continuação que mais combina com tudo o que já viu.",
+        "É por isso que ele consegue escrever um e-mail, resumir um relatório ou desenhar uma imagem que nunca viu: ele não copia uma resposta guardada, produz uma nova que se encaixa nos padrões. E é por isso também que ele pode errar com toda a confiança. O modelo é feito para produzir algo plausível, e plausível não é o mesmo que verdadeiro.",
+        "A IA generativa é uma parte da inteligência artificial, não ela toda. Um filtro de spam ou um planejador de rotas também são IA, mas escolhem entre opções em vez de criar conteúdo novo. Os sistemas que tornaram o termo famoso, como os assistentes de chat, são modelos generativos com uma conversa construída em volta."
+      ],
+      "example": "Quando o teclado do celular sugere a próxima palavra enquanto você digita, ele faz uma versão minúscula da mesma coisa: prever o que costuma vir depois. Um assistente de chat faz isso numa escala muito maior, pedaço por pedaço, até escrever uma resposta completa.",
+      "misconception": {
+        "belief": "O modelo procura a resposta num banco de dados, então, se ele disse algo, isso está guardado em algum lugar.",
+        "reality": "Não existe uma tabela de respostas. O modelo gera cada resposta do zero a partir de padrões aprendidos; por isso duas tentativas com a mesma pergunta podem dar resultados diferentes, e por isso uma resposta pode parecer certa e ser inventada."
+      },
+      "tryIt": "Faça a mesma pergunta a um assistente duas vezes, em duas conversas novas, e compare as respostas. Depois peça a fonte de uma afirmação específica e verifique se essa fonte existe e diz o que ele afirma."
+    },
+    "fr": {
+      "title": "Qu'est-ce que l'IA générative ?",
+      "answer": "L'IA générative est un logiciel qui produit du texte, des images ou du son nouveaux à partir de motifs appris sur un très grand nombre d'exemples.",
+      "explanation": [
+        "La plupart des logiciels que vous utilisez suivent des règles que quelqu'un a écrites : si le total dépasse une limite, afficher un avertissement. L'IA générative fonctionne autrement. Personne n'écrit ses règles. On montre à un modèle une quantité énorme de textes, d'images ou de sons, et il apprend quels morceaux suivent habituellement quels autres. Si on lui demande de continuer une phrase, il produit la suite qui correspond le mieux à tout ce qu'il a vu.",
+        "C'est pour cela qu'il peut écrire un e-mail, résumer un rapport ou dessiner une image qu'il n'a jamais vue : il ne recopie pas une réponse stockée, il en produit une nouvelle qui correspond aux motifs. C'est aussi pour cela qu'il peut se tromper avec assurance. Le modèle est conçu pour produire quelque chose de plausible, et plausible ne veut pas dire vrai.",
+        "L'IA générative est une partie de l'intelligence artificielle, pas sa totalité. Un filtre anti-spam ou un calculateur d'itinéraire relèvent aussi de l'IA, mais ils choisissent entre des options au lieu de produire un contenu nouveau. Les systèmes qui ont rendu le terme célèbre, comme les assistants conversationnels, sont des modèles génératifs autour desquels on a construit une conversation."
+      ],
+      "example": "Quand le clavier de votre téléphone vous suggère le mot suivant pendant que vous tapez, il fait une version minuscule de la même chose : prédire ce qui vient habituellement ensuite. Un assistant conversationnel le fait à une tout autre échelle, morceau après morceau, jusqu'à écrire une réponse complète.",
+      "misconception": {
+        "belief": "Le modèle cherche la réponse dans une base de données : s'il dit quelque chose, c'est que c'est enregistré quelque part.",
+        "reality": "Il n'existe pas de table de réponses. Le modèle génère chaque réponse à nouveau à partir de motifs appris ; c'est pourquoi deux essais avec la même question peuvent différer, et pourquoi une réponse peut sembler juste tout en étant inventée."
+      },
+      "tryIt": "Posez deux fois la même question à un assistant, dans deux nouvelles conversations, et comparez les réponses. Demandez-lui ensuite la source d'une affirmation précise et vérifiez que cette source existe et dit bien ce qu'il prétend."
+    },
+    "de": {
+      "title": "Was ist generative KI?",
+      "answer": "Generative KI ist Software, die neue Texte, Bilder oder Töne aus Mustern erzeugt, die sie an einer sehr großen Zahl von Beispielen gelernt hat.",
+      "explanation": [
+        "Die meiste Software, die Sie nutzen, folgt Regeln, die jemand aufgeschrieben hat: Liegt die Summe über einem Grenzwert, zeige eine Warnung. Generative KI funktioniert anders. Niemand schreibt ihre Regeln. Stattdessen bekommt ein Modell riesige Mengen an Texten, Bildern oder Audio gezeigt und lernt, welche Teile typischerweise auf welche folgen. Soll es einen Satz fortsetzen, erzeugt es die Fortsetzung, die am besten zu allem passt, was es gesehen hat.",
+        "Deshalb kann es eine E-Mail schreiben, einen Bericht zusammenfassen oder ein Bild malen, das es nie gesehen hat: Es kopiert keine gespeicherte Antwort, sondern erzeugt eine neue, die zu den Mustern passt. Und deshalb kann es sich auch mit voller Überzeugung irren. Das Modell ist darauf ausgelegt, etwas Plausibles zu erzeugen, und plausibel ist nicht dasselbe wie wahr.",
+        "Generative KI ist ein Teil der künstlichen Intelligenz, nicht die ganze. Ein Spamfilter oder ein Routenplaner ist ebenfalls KI, wählt aber zwischen Optionen, statt neue Inhalte zu erzeugen. Die Systeme, die den Begriff bekannt gemacht haben, etwa Chat-Assistenten, sind generative Modelle, um die herum eine Unterhaltung gebaut wurde."
+      ],
+      "example": "Wenn Ihr Smartphone beim Tippen das nächste Wort vorschlägt, macht es eine winzige Version desselben: Es sagt vorher, was normalerweise als Nächstes kommt. Ein Chat-Assistent tut das in weit größerem Maßstab, Stück für Stück, bis eine vollständige Antwort dasteht.",
+      "misconception": {
+        "belief": "Das Modell schlägt die Antwort in einer Datenbank nach – wenn es etwas sagt, muss es irgendwo gespeichert sein.",
+        "reality": "Es gibt keine Tabelle mit Antworten. Das Modell erzeugt jede Antwort neu aus gelernten Mustern. Deshalb können zwei Durchläufe derselben Frage unterschiedlich ausfallen, und deshalb kann eine Antwort richtig klingen und trotzdem erfunden sein."
+      },
+      "tryIt": "Stellen Sie einem Assistenten zweimal dieselbe Frage, in zwei neuen Unterhaltungen, und vergleichen Sie die Antworten. Bitten Sie ihn dann um eine Quelle für eine bestimmte Aussage und prüfen Sie, ob es diese Quelle gibt und ob sie das sagt, was behauptet wird."
+    },
+    "ja": {
+      "title": "生成AIとは?",
+      "answer": "生成AIとは、膨大な数の例から学んだパターンをもとに、新しい文章・画像・音声を作り出すソフトウェアです。",
+      "explanation": [
+        "私たちが使うソフトウェアの多くは、誰かが書いたルールに従って動きます。たとえば「合計が上限を超えたら警告を出す」といったものです。生成AIは仕組みが違います。誰もそのルールを書いていません。代わりに、モデルに大量の文章や画像、音声を見せ、どの部分の後にどの部分が来やすいかを学ばせます。文の続きを頼まれると、それまでに見たものに最もよく合う続きを作り出します。",
+        "だからこそ、メールを書いたり、報告書を要約したり、見たことのない絵を描いたりできます。保存された答えを写しているのではなく、パターンに合う新しい答えを作っているのです。そして同じ理由で、自信たっぷりに間違えることもあります。モデルはもっともらしいものを作るように作られており、もっともらしいことと正しいことは同じではありません。",
+        "生成AIは人工知能の一部であって、すべてではありません。迷惑メールのフィルターや経路案内もAIですが、新しい内容を作るのではなく、選択肢の中から選んでいます。この言葉を有名にしたチャットアシスタントなどのシステムは、生成モデルの周りに会話の仕組みを組み立てたものです。"
+      ],
+      "example": "スマートフォンで文字を打つと次の単語が候補に出てきますが、あれは同じことのごく小さな版です。次に来やすいものを予測しているのです。チャットアシスタントはこれをはるかに大きな規模で行い、一つずつ積み重ねて完全な答えを書き上げます。",
+      "misconception": {
+        "belief": "モデルはデータベースで答えを調べているので、何か言ったならそれはどこかに保存されているはずだ。",
+        "reality": "答えの一覧表はありません。モデルは学んだパターンから毎回新しく答えを作ります。そのため同じ質問でも答えが変わることがあり、正しそうに聞こえる答えが作り話であることもあります。"
+      },
+      "tryIt": "新しい会話を二つ開き、同じ質問をアシスタントにして答えを比べてみてください。次に、ある具体的な主張の出典を尋ね、その出典が実在し、本当にそう書いてあるかを確かめてください。"
+    },
+    "zh": {
+      "title": "什么是生成式人工智能?",
+      "answer": "生成式人工智能是一种软件,它根据从海量示例中学到的模式,生成新的文字、图像或声音。",
+      "explanation": [
+        "你用的大多数软件都遵循某人写下的规则,比如“总额超过上限就显示警告”。生成式人工智能的工作方式不同,没有人为它编写规则。人们让模型看大量的文字、图像或音频,它从中学会哪些片段通常跟在哪些片段后面。当你让它续写一句话时,它会生成与它见过的一切最吻合的续写。",
+        "这就是它能写邮件、总结报告、画出从未见过的图片的原因:它不是在复制存好的答案,而是生成一个符合这些模式的新答案。也正因为如此,它可能满怀自信地出错。模型的目标是生成看起来合理的内容,而看起来合理并不等于真实。",
+        "生成式人工智能只是人工智能的一部分,而不是全部。垃圾邮件过滤器或路线规划工具也属于人工智能,但它们是在选项之间做选择,而不是生成新内容。让这个词广为人知的系统,比如聊天助手,是在生成式模型外面搭建了一层对话。"
+      ],
+      "example": "你在手机上打字时,输入法会推荐下一个词,这就是同一件事的极小版本:预测接下来通常会出现什么。聊天助手以大得多的规模做这件事,一段接一段,直到写出完整的回答。",
+      "misconception": {
+        "belief": "模型是在数据库里查找答案,所以它说出的内容一定存储在某个地方。",
+        "reality": "根本没有答案表。模型每次都根据学到的模式重新生成答案,所以同一个问题问两次可能得到不同的回答,一个听起来正确的答案也可能是编造的。"
+      },
+      "tryIt": "在两个新对话里向助手问同一个问题,比较两次的回答。然后请它为某个具体说法提供来源,并核实这个来源是否存在、是否真的这样说。"
+    }
+  }
+}

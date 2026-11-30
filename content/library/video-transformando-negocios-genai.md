@@ -2,6 +2,7 @@
 title: "Transformando Negocios con IA Generativa"
 date: "2024-09-01"
 kind: "video"
+level: "intro"
 summary: "Conversación sobre cómo la IA Generativa transforma operaciones, productos y experiencia de cliente en la empresa."
 topics: ["Generative AI", "Conversational AI", "Business Strategy"]
 featured: true

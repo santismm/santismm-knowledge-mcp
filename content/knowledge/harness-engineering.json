@@ -1,6 +1,8 @@
 {
   "slug": "harness-engineering",
   "category": "harness",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }, { "kind": "knowledge", "slug": "tool-use" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "featured": true,

@@ -1,6 +1,8 @@
 {
   "slug": "foundation-models",
   "category": "concept",
+  "level": "intermediate",
+  "prerequisites": [],
   "updated": "2026-06-21",
   "version": "1.0",
   "featured": true,

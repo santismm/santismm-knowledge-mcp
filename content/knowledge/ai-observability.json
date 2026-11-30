@@ -1,6 +1,8 @@
 {
   "slug": "ai-observability",
   "category": "harness",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }],
   "updated": "2026-06-24",
   "version": "1.1",
   "related": [

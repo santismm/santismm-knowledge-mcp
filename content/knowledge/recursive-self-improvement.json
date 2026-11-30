@@ -5,6 +5,8 @@
     "self-improving-autonomous-ai"
   ],
   "category": "concept",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "agentic-ai" }],
   "updated": "2026-09-30",
   "version": "1.0",
   "related": [

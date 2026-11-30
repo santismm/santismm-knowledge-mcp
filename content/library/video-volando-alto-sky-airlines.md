@@ -2,6 +2,7 @@
 title: "Volando Alto con la Tecnología: una charla con Felipe Izquierdo, CTO de Sky Airlines"
 date: "2024-11-01"
 kind: "video"
+level: "intro"
 summary: "Charla con el CTO de Sky Airlines sobre transformación tecnológica, IA y experiencia de cliente en la aviación."
 topics: ["Conversational AI", "Business Strategy"]
 featured: false

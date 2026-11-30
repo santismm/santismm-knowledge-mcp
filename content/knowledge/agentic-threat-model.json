@@ -1,6 +1,8 @@
 {
   "slug": "agentic-threat-model",
   "category": "governance",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }, { "kind": "knowledge", "slug": "prompt-injection" }],
   "updated": "2026-08-22",
   "version": "1.0",
   "related": [

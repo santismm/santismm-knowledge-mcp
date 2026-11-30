@@ -1,6 +1,8 @@
 {
   "slug": "ai-agent",
   "category": "concept",
+  "level": "intermediate",
+  "prerequisites": [{ "kind": "knowledge", "slug": "foundation-models" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "related": [

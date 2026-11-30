@@ -1,6 +1,8 @@
 {
   "slug": "human-in-the-loop",
   "category": "pattern",
+  "level": "intermediate",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "related": [

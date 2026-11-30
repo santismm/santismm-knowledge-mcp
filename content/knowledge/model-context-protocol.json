@@ -1,6 +1,8 @@
 {
   "slug": "model-context-protocol",
   "category": "concept",
+  "level": "intermediate",
+  "prerequisites": [{ "kind": "knowledge", "slug": "tool-use" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "featured": true,

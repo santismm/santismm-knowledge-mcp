@@ -3,6 +3,10 @@ title: "Cognitive Architecture and Emergent Phenomena in Advanced AI"
 titles: { es: "La arquitectura cognitiva y los fenómenos emergentes de la IA avanzada" }
 date: "2025-06-07"
 kind: "article"
+level: "advanced"
+prerequisites:
+  - { kind: "knowledge", slug: "foundation-models" }
+  - { kind: "knowledge", slug: "reasoning-models" }
 summary: "A synthesis of current mechanistic and behavioral research on how cognitive structures and emergent behavior arise in modern AI systems."
 topics: ["Cognitive Architecture", "Foundation Models", "Research"]
 featured: true

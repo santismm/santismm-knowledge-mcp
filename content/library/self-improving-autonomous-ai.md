@@ -3,6 +3,9 @@ title: "The next generation of AI: Self-Improvement and Autonomous Learning"
 titles: { es: "La próxima generación de IA: modelos que se perfeccionan solos" }
 date: "2025-05-30"
 kind: "article"
+level: "advanced"
+prerequisites:
+  - { kind: "knowledge", slug: "agentic-ai" }
 summary: "Self-improvement and autonomous learning in AI — and the road to an intelligence explosion."
 topics: ["Foundation Models", "Agentic AI", "Research"]
 featured: true

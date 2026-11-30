@@ -2,6 +2,7 @@
 title: "Innovating Customer Experiences & Empowering Brands Through AI"
 date: "2024-04-01"
 kind: "podcast"
+level: "intro"
 summary: "DevReady Podcast (Ep. 108). A deep conversation on how conversational and generative AI are reshaping customer experience and the way brands operate."
 topics: ["Conversational AI", "Generative AI", "Customer Experience"]
 featured: true

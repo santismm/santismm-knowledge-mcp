@@ -1,6 +1,8 @@
 {
   "slug": "ai-cyberdefense",
   "category": "governance",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }],
   "updated": "2026-08-22",
   "version": "1.0",
   "related": [

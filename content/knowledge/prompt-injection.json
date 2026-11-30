@@ -1,6 +1,8 @@
 {
   "slug": "prompt-injection",
   "category": "governance",
+  "level": "advanced",
+  "prerequisites": [{ "kind": "knowledge", "slug": "prompt-engineering" }, { "kind": "knowledge", "slug": "tool-use" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "related": [

@@ -1,6 +1,8 @@
 {
   "slug": "context-engineering",
   "category": "harness",
+  "level": "intermediate",
+  "prerequisites": [{ "kind": "knowledge", "slug": "prompt-engineering" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "related": [

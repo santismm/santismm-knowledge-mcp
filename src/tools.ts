@@ -276,6 +276,10 @@ const unitOutput = z.object({
   resource_uri: z.string().optional(),
   references: z.array(referenceSchema).optional(),
   featured: z.boolean().optional(),
+  /** Knowledge units: how much background the unit assumes (never "intro": that level is the beginner readings). */
+  level: z.enum(["intro", "intermediate", "advanced"]).optional(),
+  /** Knowledge units: what to read first — another unit or a beginner reading under /{locale}/start-here/{slug}. */
+  prerequisites: z.array(z.object({ kind: z.enum(["knowledge", "primer"]), slug: z.string() })).optional(),
   /** Cross-references, by slug (or HRN id inside the handbook). */
   related: z.array(z.string()).optional(),
   patterns: z.array(z.string()).optional(),

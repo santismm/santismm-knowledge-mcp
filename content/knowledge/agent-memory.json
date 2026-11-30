@@ -1,6 +1,8 @@
 {
   "slug": "agent-memory",
   "category": "harness",
+  "level": "intermediate",
+  "prerequisites": [{ "kind": "knowledge", "slug": "ai-agent" }, { "kind": "knowledge", "slug": "context-engineering" }],
   "updated": "2026-06-21",
   "version": "1.0",
   "related": [

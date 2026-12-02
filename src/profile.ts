@@ -38,6 +38,16 @@ export const PROFILE = {
   ],
   trained_at: ["Universidad Autónoma de Madrid", "Freie Universität Berlin"],
   canonical_url: `${SITE_URL}/en/about`,
+  /**
+   * The Wikidata item for this person: the identifier an index reconciles
+   * against. Checked on 2026-12-02 before publishing it here, because a
+   * `sameAs` pointing at the wrong item merges two people: the item's label is
+   * this name, its aliases include "santismm", and it points back at this site
+   * (official website https://santismm.com/) and at the same GitHub, LinkedIn
+   * and X handles listed below. The link is two-way, which is what makes it a
+   * claim of identity rather than a guess.
+   */
+  wikidata: "https://www.wikidata.org/wiki/Q142365469",
   profiles: [
     "https://www.linkedin.com/in/santismm",
     "https://github.com/santismm",

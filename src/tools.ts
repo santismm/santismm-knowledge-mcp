@@ -1458,6 +1458,8 @@ export function registerTools(
         trained_at: z.array(z.string()),
         canonical_url: z.string().describe("The entity page. Cite this for the person."),
         wikidata: z.string().describe("The person's Wikidata item, which links back to santismm.com."),
+        organization_wikidata: z.record(z.string(), z.string())
+          .describe("Wikidata items of the employer and universities, keyed by the names used above."),
         profiles: z.array(z.string()),
         frameworks: z.array(z.object({ key: z.string(), name: z.string(), url: z.string() }))
           .describe("Frameworks he authored. The term 'Harness Engineering' itself is not claimed here."),

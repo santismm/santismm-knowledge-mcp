@@ -48,6 +48,19 @@ export const PROFILE = {
    * claim of identity rather than a guess.
    */
   wikidata: "https://www.wikidata.org/wiki/Q142365469",
+  /**
+   * The Wikidata items of the organisations named above, keyed by the exact
+   * name the profile uses, so the graph can say which ACCIONA and which
+   * university it means. Each checked against the item on 2026-12-03 — label
+   * and official website: Acciona (acciona.com), Autonomous University of
+   * Madrid (uam.es), Freie Universität Berlin (fu-berlin.de). The person's own
+   * item lists the first two as employer and alma mater, so the two sides agree.
+   */
+  organization_wikidata: {
+    ACCIONA: "https://www.wikidata.org/wiki/Q339142",
+    "Universidad Autónoma de Madrid": "https://www.wikidata.org/wiki/Q788091",
+    "Freie Universität Berlin": "https://www.wikidata.org/wiki/Q153006",
+  } as Record<string, string>,
   profiles: [
     "https://www.linkedin.com/in/santismm",
     "https://github.com/santismm",

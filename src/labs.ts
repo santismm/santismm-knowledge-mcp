@@ -154,7 +154,7 @@ function validLab(value: unknown): value is LabDefinition {
 
 async function fetchCorpus(): Promise<LabCorpus> {
   const response = await fetch(LABS_API_URL, {
-    headers: { Accept: 'application/json', 'User-Agent': 'santismm-knowledge-mcp/0.6.1' },
+    headers: { Accept: 'application/json', 'User-Agent': 'santismm-knowledge-mcp/0.7.0' },
     signal: AbortSignal.timeout(8_000),
     cache: 'no-store',
   });
@@ -242,7 +242,7 @@ export async function executeLabCalculator(
   locale: Locale = 'en',
 ): Promise<Record<string, unknown>> {
   // The separately deployed Labs execution service currently publishes these
-  // three locales. Core corpus reads support all seven; calculator prose falls
+  // three locales. Core corpus reads support all nine; calculator prose falls
   // back explicitly until that owner service expands its own contract.
   const resolvedLocale = (['en', 'es', 'pt'] as const).includes(locale as 'en' | 'es' | 'pt')
     ? (locale as 'en' | 'es' | 'pt')
@@ -252,7 +252,7 @@ export async function executeLabCalculator(
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      'User-Agent': 'santismm-knowledge-mcp/0.6.1',
+      'User-Agent': 'santismm-knowledge-mcp/0.7.0',
     },
     body: JSON.stringify(inputs),
     signal: AbortSignal.timeout(8_000),

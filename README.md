@@ -91,7 +91,7 @@ annotated `readOnlyHint: true`, `destructiveHint: false` and
 `idempotentHint: true`. The federated Article, Labs and benchmark tools
 declare `openWorldHint: true`; local-corpus tools remain `false`.
 
-Content in seven languages (en/es/pt/fr/de/ja/zh).
+Content in nine languages (en/es/pt/fr/de/ja/zh/hi/ar).
 
 ## Licence
 

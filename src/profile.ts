@@ -3,7 +3,7 @@ import { SITE_URL, LICENSE_INFO } from "./shape.ts";
 /**
  * Who wrote this corpus, as facts.
  *
- * **One source.** The bio used to exist as prose in seven dictionaries and as
+ * **One source.** The bio used to exist as prose in every dictionary and as
  * structured fields inside the JSON-LD builder, and the job title was wrong in
  * both for months after it changed. This file is the only place the facts
  * live: `lib/schema.ts` reads it for the graph, the MCP reads it for

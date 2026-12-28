@@ -1,4 +1,5 @@
 import type { Locale } from './content.ts';
+import { physicalAiLocale } from './physical-ai-locale.ts';
 
 /**
  * Federated Physical AI (physicalai.santismm.com).
@@ -25,7 +26,7 @@ const SERVICE_ORIGIN = new URL(PHYSICAL_AI_API_URL).origin;
 export const PHYSICAL_AI_CANONICAL_ORIGIN = 'https://physicalai.santismm.com';
 export const PHYSICAL_AI_OPENAPI_URL = `${PHYSICAL_AI_CANONICAL_ORIGIN}/openapi.json`;
 
-const USER_AGENT = 'santismm-knowledge-mcp/0.6.1';
+const USER_AGENT = 'santismm-knowledge-mcp/0.7.0';
 const READ_TTL_MS = 5 * 60 * 1000;
 const TIMEOUT_MS = 8_000;
 const MAX_CACHED = 200;
@@ -129,6 +130,17 @@ function canonicalise<T>(value: T): T {
   return JSON.parse(JSON.stringify(value).split(SERVICE_ORIGIN).join(PHYSICAL_AI_CANONICAL_ORIGIN)) as T;
 }
 
+/**
+ * State which language was asked for and which one came back, the same three
+ * fields the Labs calculators return. The host has no Hindi or Arabic edition;
+ * handing over English text without saying so would pass it off as authored in
+ * the requested language.
+ */
+function withResolution<T extends Json>(value: T, requested: Locale): T {
+  const resolved = physicalAiLocale(requested);
+  return { ...value, requested_locale: requested, resolved_locale: resolved, fallback: requested !== resolved };
+}
+
 // ── Search ──────────────────────────────────────────────────────────────────
 
 export interface PhysicalAiSearchInput {
@@ -174,7 +186,7 @@ export async function searchPhysicalAi(input: PhysicalAiSearchInput): Promise<Js
       families: input.families,
       environments: input.environments,
       sectors: input.sectors,
-      locale: input.locale ?? 'en',
+      locale: physicalAiLocale(input.locale ?? 'en'),
       limit: input.limit ?? 10,
     })}`,
   );
@@ -182,7 +194,7 @@ export async function searchPhysicalAi(input: PhysicalAiSearchInput): Promise<Js
   if (!Array.isArray(results) || !results.every(validHit)) {
     throw new Error('Physical AI search returned an invalid result contract');
   }
-  return canonicalise(body as Json & { results: PhysicalAiSearchHit[] });
+  return withResolution(canonicalise(body as Json & { results: PhysicalAiSearchHit[] }), input.locale ?? 'en');
 }
 
 // ── Items ───────────────────────────────────────────────────────────────────
@@ -215,12 +227,12 @@ export async function getPhysicalAiItem(type: PhysicalAiItemType, slug: string |
       details: [{ field: 'slug', message: `required for type ${type}` }],
     });
   }
-  const body = await read(`${ITEM_PATHS[type](slug ?? '')}${query({ locale })}`);
+  const body = await read(`${ITEM_PATHS[type](slug ?? '')}${query({ locale: physicalAiLocale(locale) })}`);
   const key = ITEM_KEYS[type];
   if (key && (typeof body[key] !== 'object' || body[key] === null)) {
     throw new Error(`Physical AI ${type} endpoint returned no "${key}" record`);
   }
-  return canonicalise({ ...body, type, ...(slug && !singleton ? { slug } : {}) });
+  return withResolution(canonicalise({ ...body, type, ...(slug && !singleton ? { slug } : {}) }), locale);
 }
 
 /**
@@ -229,14 +241,14 @@ export async function getPhysicalAiItem(type: PhysicalAiItemType, slug: string |
  * platform, case or guide cites were unreachable from here.
  */
 export async function physicalAiSources(locale: Locale = 'en'): Promise<Json> {
-  const body = await read(`/sources${query({ locale })}`);
+  const body = await read(`/sources${query({ locale: physicalAiLocale(locale) })}`);
   if (!Array.isArray(body.items)) throw new Error('Physical AI /sources returned no items array');
-  return canonicalise({ ...body, type: 'source' });
+  return withResolution(canonicalise({ ...body, type: 'source' }), locale);
 }
 
 /** Every listable item, for not-found hints and resource completion. */
 export async function listPhysicalAi(kind: 'platforms' | 'case-studies' | 'guides' | 'sources', locale: Locale = 'en'): Promise<Json[]> {
-  const body = await read(`/${kind}${query({ locale })}`);
+  const body = await read(`/${kind}${query({ locale: physicalAiLocale(locale) })}`);
   if (!Array.isArray(body.items)) throw new Error(`Physical AI /${kind} returned no items array`);
   return canonicalise(body.items as Json[]);
 }
@@ -244,15 +256,15 @@ export async function listPhysicalAi(kind: 'platforms' | 'case-studies' | 'guide
 // ── Engines (never cached) ──────────────────────────────────────────────────
 
 export async function comparePhysicalAiPlatforms(platforms: string[], criteria: string[] | undefined, locale: Locale): Promise<Json> {
-  return canonicalise(await request(`/compare${query({ locale })}`, { method: 'POST', body: { platforms, criteria } }));
+  return withResolution(canonicalise(await request(`/compare${query({ locale: physicalAiLocale(locale) })}`, { method: 'POST', body: { platforms, criteria } })), locale);
 }
 
 export async function calculatePhysicalAiRoi(inputs: Json, locale: Locale): Promise<Json> {
-  return canonicalise(await request(`/calculate/roi${query({ locale })}`, { method: 'POST', body: inputs }));
+  return withResolution(canonicalise(await request(`/calculate/roi${query({ locale: physicalAiLocale(locale) })}`, { method: 'POST', body: inputs })), locale);
 }
 
 export async function assessPhysicalAiFit(inputs: Json, locale: Locale): Promise<Json> {
-  return canonicalise(await request(`/assess-fit${query({ locale })}`, { method: 'POST', body: inputs }));
+  return withResolution(canonicalise(await request(`/assess-fit${query({ locale: physicalAiLocale(locale) })}`, { method: 'POST', body: inputs })), locale);
 }
 
 // ── Overview ────────────────────────────────────────────────────────────────

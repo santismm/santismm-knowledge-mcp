@@ -56,7 +56,7 @@ it never fails the build.
 ## Internationalization
 
 The structured JSON artifacts carry all seven locales (`en`/`es`/`pt`/`fr`/
-`de`/`ja`/`zh`) inside each file. The Handbook keeps canonical English files
+`de`/`ja`/`zh`/`hi`/`ar`) inside each file. The Handbook keeps canonical English files
 plus complete per-locale Markdown siblings such as `HRN-001.ja.md`. The English
 file remains the editorial source of record. See
 [`../docs/localization.md`](../docs/localization.md).

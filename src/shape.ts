@@ -19,7 +19,7 @@ export const DOMAINS: Domain[] = ["knowledge", "patterns", "architectures", "gov
 /** Canonical origin for citable URLs returned with every card. */
 export const SITE_URL = "https://santismm.com";
 
-export const ALL_LOCALES: Locale[] = ["en", "es", "pt", "fr", "de", "ja", "zh"];
+export const ALL_LOCALES: Locale[] = ["en", "es", "pt", "fr", "de", "ja", "zh", "hi", "ar"];
 
 /** The handbook is authored in English; a chapter without a translation falls back to it. */
 export const HANDBOOK_BODY_LOCALE: Locale = "en";
@@ -245,11 +245,21 @@ export function summarize(domain: Domain, entry: Entry, locale: Locale = "en") {
 /**
  * Diacritic- and case-insensitive normalisation. "Aprobación" → "aprobacion",
  * so queries in Latin-script locales match regardless of how accents are typed.
+ *
+ * Arabic and Hindi have the same problem in other clothes. Arabic is typed with
+ * and without the hamza (أ / ا), the vowel marks and the stretching tatweel,
+ * and mixes ة with ه and ى with ي; Hindi is typed with and without the nukta
+ * (ज़ / ज) and with either nasal sign (ँ / ं). Both sides of every comparison go
+ * through here, so folding them costs no precision that a reader would notice.
  */
 export function norm(s: string): string {
   return s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0640\u064B-\u065F\u0670\u093C\u200C\u200D]/g, "")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0901/g, "\u0902")
     .toLowerCase();
 }
 
@@ -285,6 +295,14 @@ const STOPWORDS = new Set([
   "von", "mit", "in", "im", "auf", "ist", "sind", "wie", "was", "warum",
   "wann", "uber", "zu", "zur", "zum", "des", "den", "dem", "vor", "nach",
   "mehr", "wo", "wer", "welche", "welcher", "mein", "meine", "dieser", "diese",
+  // hi
+  ...["का", "की", "के", "को", "में", "से", "पर", "और", "या", "है", "हैं", "एक",
+    "यह", "वह", "क्या", "कैसे", "क्यों", "कब", "कहाँ", "कौन", "ने", "तक", "लिए",
+    "मेरा", "मेरी", "मेरे", "चाहिए", "करना", "करें", "पहले", "हो"].map(norm),
+  // ar
+  ...["في", "من", "على", "إلى", "عن", "مع", "أو", "ما", "ماذا", "هو", "هي",
+    "كيف", "لماذا", "متى", "أين", "أي", "هل", "هذا", "هذه", "التي", "الذي",
+    "قبل", "بعد", "أن", "إن", "كل", "بين", "عند"].map(norm),
 ]);
 
 /**
@@ -294,6 +312,11 @@ const STOPWORDS = new Set([
  * the match; it can never make a real hit disappear.
  */
 function stem(token: string): string {
+  // The Arabic article is written attached: "الذاكرة" has to find "ذاكرة".
+  const article = /^و?ال(?=[\u0600-\u06FF]{3})/u;
+  if (article.test(token)) return token.replace(article, "");
+  // Hindi oblique plural: "एजेंटों" → "एजेंट".
+  if (token.length >= 5 && /(ों|ें)$/u.test(token)) return token.slice(0, -2);
   if (token.length >= 6 && token.endsWith("es")) return token.slice(0, -2);
   if (token.length >= 5 && token.endsWith("s")) return token.slice(0, -1);
   return token;
@@ -313,8 +336,9 @@ export function queryTerms(query: string): string[] {
   // Japanese and Chinese query to zero tokens and silently made those
   // published locales unsearchable. CJK runs remain intact, which is enough
   // for the literal, explainable search contract used here (not segmentation
-  // or semantic retrieval).
-  const all = norm(query).split(/[^\p{L}\p{N}]+/u).filter((token) => token.length >= 2);
+  // or semantic retrieval). `\p{M}` is not optional either: Hindi vowels are
+  // combining marks, and without it "स्मृति" is split into single consonants.
+  const all = norm(query).split(/[^\p{L}\p{M}\p{N}]+/u).filter((token) => token.length >= 2);
   const meaningful = all.filter((token) => !STOPWORDS.has(token));
   return [...new Set((meaningful.length > 0 ? meaningful : all).map(stem))];
 }

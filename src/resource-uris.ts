@@ -26,7 +26,7 @@ export const resourceUri = {
   /**
    * Physical AI keeps the user's design: `santismm://physical-ai/{collection}/{slug}`
    * plus two singletons. The locale is a query parameter because the item is one
-   * record served in seven languages, not seven records — and it is always
+   * record served in several languages, not one record per language — and it is always
    * written, `en` included: an RFC 6570 `{?locale}` template does not match a
    * URI without the query, so an omitted default would make the English URI
    * the one that cannot be read.

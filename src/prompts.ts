@@ -72,7 +72,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
     surface: "meta",
     arguments: [
       { name: "concept", description: "The term, question or slug you are looking for.", required: true },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
   locate_handbook_chapter: {
@@ -82,7 +82,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
     surface: "core",
     arguments: [
       { name: "topic", description: "What you want the Handbook to cover. Optional: omit it to see every chapter.", required: false },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
   cite_with_provenance: {
@@ -92,7 +92,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
     surface: "core",
     arguments: [
       { name: "identifier", description: "Slug or id of the unit you are about to cite.", required: true },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
   evaluate_physical_ai_opportunity: {
@@ -104,7 +104,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
       { name: "task", description: "The operational task, e.g. 'night-time inspection of a chemical plant'.", required: true },
       { name: "environment", description: "Environment id, e.g. industrial, warehouse, offshore. Optional.", required: false },
       { name: "sector", description: "Sector id, e.g. inspection, logistics, security. Optional.", required: false },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
   compare_physical_ai_options: {
@@ -114,7 +114,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
     surface: "physical_ai",
     arguments: [
       { name: "need", description: "What the robot has to do, or the platforms to compare by name.", required: true },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
   design_physical_ai_pilot: {
@@ -125,7 +125,7 @@ const MANIFIESTO: Record<PromptName, Omit<PromptManifestEntry, "name">> = {
     arguments: [
       { name: "task", description: "The task the pilot should test.", required: true },
       { name: "platform", description: "Platform slug, if one is already chosen. Optional.", required: false },
-      { name: "locale", description: "en, es, pt, fr, de, ja or zh. Defaults to en.", required: false },
+      { name: "locale", description: "en, es, pt, fr, de, ja, zh, hi or ar. Defaults to en.", required: false },
     ],
   },
 };
@@ -169,7 +169,7 @@ export interface McpPromptTelemetry {
   promptResult?(event: McpPromptResultEvent): void;
 }
 
-const LOCALES = ["en", "es", "pt", "fr", "de", "ja", "zh"] as const;
+const LOCALES = ["en", "es", "pt", "fr", "de", "ja", "zh", "hi", "ar"] as const;
 const localeSchema = z
   .enum(LOCALES)
   .optional()

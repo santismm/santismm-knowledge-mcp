@@ -5,7 +5,7 @@ harness engineering, agentic AI patterns, reference architectures, AI
 governance, the Harness Engineering Handbook, first-party essays, the Homeric
 Atlas, executable Labs, epistemic claims and AI benchmark rankings by
 profession. 41 read-only tools, content CC BY
-4.0, in seven languages (en/es/pt/fr/de/ja/zh).
+4.0, in nine languages (en/es/pt/fr/de/ja/zh/hi/ar).
 
 This package is a **zero-dependency stdio proxy** to the hosted endpoint at
 `https://santismm.com/mcp`. It ships no corpus and no tool logic — your agent

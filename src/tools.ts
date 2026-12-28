@@ -70,7 +70,7 @@ import { PROFILE } from "./profile.ts";
  * data, while Article tools deliberately read the first-party Articles API.
  */
 
-export const SERVER_INFO = { name: "santismm-knowledge", version: "0.6.1" } as const;
+export const SERVER_INFO = { name: "santismm-knowledge", version: "0.7.0" } as const;
 
 /**
  * The subset of the MCP SDK's `McpServer` that the registry uses (just
@@ -154,7 +154,7 @@ const READ_ONLY = {
 const READ_ONLY_REMOTE = { ...READ_ONLY, openWorldHint: true } as const;
 
 const localeSchema = z
-  .enum(["en", "es", "pt", "fr", "de", "ja", "zh"])
+  .enum(["en", "es", "pt", "fr", "de", "ja", "zh", "hi", "ar"])
   .optional()
   .describe("Language of the returned body. Default: en.");
 
@@ -1008,6 +1008,10 @@ const physicalAiEnvelope = {
   api_version: z.string(),
   dataset_version: z.string(),
   locale: z.string().optional(),
+  // Stated on every answer: the host has no Hindi or Arabic edition.
+  requested_locale: z.string().optional(),
+  resolved_locale: z.string().optional(),
+  fallback: z.boolean().optional(),
 };
 
 const physicalAiHit = z.object({
@@ -1744,8 +1748,8 @@ export function registerTools(
           for (const [index, raw] of physicalLoad.value.results.entries()) {
             hits.push({
               surface: "physical_ai", score: raw.score + boost, source_score: raw.score,
-              // Every record is authored in es and en and published in all
-              // seven locales, so the text comes back in the language asked.
+              // The host publishes seven of the nine locales; a request in
+              // Hindi or Arabic comes back in English, and this says so.
               content_locales: [String(physicalLoad.value.locale ?? lang)],
               rank_within_surface: index + 1, id: raw.id, slug: raw.slug, kind: raw.type,
               title: raw.title, summary: raw.summary, canonical_url: raw.canonical_url, api_url: raw.api_url,
@@ -1793,7 +1797,7 @@ export function registerTools(
           ...(allowed && kept.length === 0
             // An empty list is explained rather than left to look like "no
             // such content": the report asks for exactly this.
-            ? { empty_reason: `No result is written entirely in ${allowed.join(" or ")}. Surfaces carry: core and claims in all seven locales; labs in es/pt/en; articles in whatever language each essay was written in; benchmark rows in English only, and profession hits mix a localised title with an English summary, so they match a filter only when English is allowed too; Physical AI in all seven locales.` }
+            ? { empty_reason: `No result is written entirely in ${allowed.join(" or ")}. Surfaces carry: core and claims in all nine locales; labs in es/pt/en; articles in whatever language each essay was written in; benchmark rows in English only, and profession hits mix a localised title with an English summary, so they match a filter only when English is allowed too; Physical AI in every locale except hi and ar, which it answers in English.` }
             : {}),
         }, kept);
       } catch (error) {
@@ -2277,7 +2281,7 @@ export function registerTools(
         reviewRate: z.number().min(0).max(100).describe("Share of cases reviewed by a person."),
         reviewMinutes: z.number().min(0).max(10_080).describe("Human review minutes per reviewed case."),
         reworkMinutes: z.number().min(0).max(10_080).describe("Human rework minutes per failed case."),
-        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh to English and reports that fallback."),
+        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh/hi/ar to English and reports that fallback."),
       }),
       outputSchema: agentEconomicsOutput,
     },
@@ -2302,7 +2306,7 @@ export function registerTools(
         confidence: z.union([z.literal(90), z.literal(95), z.literal(99)]).describe("Confidence level, in percent."),
         margin: z.number().min(0.1).max(50).describe("Margin for estimating the failure rate, in percentage points."),
         population: z.number().min(1).max(1_000_000_000).describe("Number of distinct evaluable cases."),
-        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh to English and reports that fallback."),
+        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh/hi/ar to English and reports that fallback."),
       }),
       outputSchema: evaluationSampleOutput,
     },
@@ -2333,7 +2337,7 @@ export function registerTools(
         utilization: z.number().min(1).max(100).describe("Share of paid time available for review and escalation, in percent."),
         reviewers: z.number().min(0.1).max(1_000_000).describe("Available reviewer FTE."),
         hourlyCost: z.number().min(0).max(1_000_000).describe("Fully loaded reviewer hourly cost, in the chosen currency."),
-        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh to English and reports that fallback."),
+        locale: localeSchema.describe("Language for interpretations, assumptions, formulas and warnings. The Labs execution service currently resolves fr/de/ja/zh/hi/ar to English and reports that fallback."),
       }),
       outputSchema: humanSupervisionOutput,
     },
